@@ -1,12 +1,12 @@
 <script setup>
+import { site, gitalkOptions, imageUrl } from '@/config/site';
 import { onMounted, onUnmounted, ref, computed, watch, nextTick } from 'vue';
 import { DATA } from './sslx.js';
 import { isMobile } from "@/utils/MobileUtils";
 import { Search, CircleClose } from '@element-plus/icons-vue';
 import 'gitalk/dist/gitalk.css';
 import Gitalk from 'gitalk';
-import { ElMessage } from 'element-plus';
-import axios from 'axios';
+import { usePublisher } from '@/composables/usePublisher';
 
 const data = DATA;
 
@@ -119,39 +119,13 @@ onUnmounted(() => {
   if (timerId) clearInterval(timerId);
 });
 
-const textarea = ref('');
-
-const submit = async () => {
-  try {
-    const token = localStorage.getItem('GT_ACCESS_TOKEN');
-    const headers = token ? { 'Authorization': `token ${token}` } : {};
-    const response = await axios.post('https://blog.remnants.cc:2096/blog/sslx', { data: textarea.value }, { headers });
-    if (response.data.status === 'fail') {
-      throw new Error(response.data.message);
-    }
-    textarea.value = '';
-    ElMessage({
-      message: `✅ 提交成功，站点正在部署中，预计 2-3 分钟生效后刷新页面查看`,
-      type: 'success',
-    });
-  } catch (error) {
-    ElMessage({
-      message: `提交失败：${error.message}`,
-      type: 'error',
-    });
-  }
-};
+const { textarea, sending, pending, retry, submit, discard } = usePublisher();
 
 const loadGitalk = () => {
   const gitalk = new Gitalk({
-    proxy: 'https://cors-server-bingjiaqins-projects.vercel.app/github_access_token',
-    clientID: 'bd70159022856152eba3',
+    ...gitalkOptions,
     clientSecret: '00c5f2aa482dab0cad6074e4d96ccae5def604a5',
-    repo: 'bing16',
-    owner: 'bingjiaqin',
-    admin: ['bingjiaqin'],
     id: `sslx`,
-    distractionFreeMode: false
   });
   gitalk.render('gitalk-container');
 };
@@ -209,13 +183,13 @@ const loadGitalk = () => {
       <el-card
         class="box-card"
         shadow="hover"
-        v-for="item in currData.lists"
-        :key="item.time"
+        v-for="(item, position) in currData.lists"
+        :key="item.time + '-' + position"
       >
         <div>
           <el-image
             v-if="item.pic"
-            :src="item.pic"
+            :src="imageUrl(item.pic)"
             :title="item.title"
             style="padding-left: 2em; width: 300px"
             fit="contain"
@@ -243,7 +217,7 @@ const loadGitalk = () => {
     </div>
 
     <!-- 站长工具 -->
-    <div v-if="gitUser === 'bingjiaqin'">
+    <div v-if="gitUser === site.owner">
       <el-divider />
       <h3>站长工具：添加内容</h3>
       <div style="padding: 10px 0;">
@@ -252,10 +226,22 @@ const loadGitalk = () => {
           :rows="2"
           placeholder="请输入需要添加的内容"
           v-model="textarea"
+          :disabled="sending"
         />
       </div>
       <div style="padding-bottom: 10px; width: 100%; text-align: right;">
-        <el-button type="primary" @click="submit">提交</el-button>
+        <el-button type="primary" :loading="sending" :disabled="!textarea.trim()" @click="submit">
+          {{ retry ? '重试发布' : '提交' }}
+        </el-button>
+        <p v-if="pending.length">未确认的草稿仅保存在此浏览器。修改后提交将作为新内容发布。</p>
+        <div v-for="draft in pending" :key="draft.requestId">
+          <el-button link :disabled="sending" @click="textarea = draft.data">
+            {{ new Date(draft.created).toLocaleString() }} · {{ draft.data.slice(0, 20) }}
+          </el-button>
+          <el-popconfirm title="仅移除本机草稿，已发布的内容不受影响。确定移除？" @confirm="discard(draft)">
+            <template #reference><el-button link type="danger" :disabled="sending">移除</el-button></template>
+          </el-popconfirm>
+        </div>
       </div>
     </div>
 

@@ -1,27 +1,28 @@
 <script setup>
+import { site, onImageError } from '@/config/site';
 import {isMobile} from "@/utils/MobileUtils";
 import {ref,nextTick} from "vue";
 
 const mobile = isMobile()
 const picList = [
-  "https://lsky.remnants.cc:2096/i/2024/06/01/665abc6c9acd3.jpg",
-  "https://lsky.remnants.cc:2096/i/2024/06/01/665abc70e2060.jpg",
-  "https://lsky.remnants.cc:2096/i/2024/06/01/665abc76d25f0.jpg",
-  "https://lsky.remnants.cc:2096/i/2024/06/01/665abc7b5bb19.jpg",
-  "https://lsky.remnants.cc:2096/i/2024/06/01/665abc7daca36.jpg",
-  "https://lsky.remnants.cc:2096/i/2024/06/01/665abc8109f24.jpg",
-  "https://lsky.remnants.cc:2096/i/2024/06/01/665abc8527f49.jpg",
-  "https://lsky.remnants.cc:2096/i/2024/06/01/665abc8956f1b.jpg"
+  site.images + "/i/2024/06/01/665abc6c9acd3.jpg",
+  site.images + "/i/2024/06/01/665abc70e2060.jpg",
+  site.images + "/i/2024/06/01/665abc76d25f0.jpg",
+  site.images + "/i/2024/06/01/665abc7b5bb19.jpg",
+  site.images + "/i/2024/06/01/665abc7daca36.jpg",
+  site.images + "/i/2024/06/01/665abc8109f24.jpg",
+  site.images + "/i/2024/06/01/665abc8527f49.jpg",
+  site.images + "/i/2024/06/01/665abc8956f1b.jpg"
 ];
 const picThumbnailList = [
-  "https://lsky.remnants.cc:2096/i/2024/06/01/665abc6c9acd3.jpg",
-  "https://lsky.remnants.cc:2096/thumbnails/5f9e4c3dfa528573483c958cd43527dd.png",
-  "https://lsky.remnants.cc:2096/thumbnails/212b591e575a841d233bd742039d6cfa.png",
-  "https://lsky.remnants.cc:2096/thumbnails/fa0cf6aaa55d2637077261b5ef13fc17.png",
-  "https://lsky.remnants.cc:2096/thumbnails/2b566cee320b55da9ddb339a7b9e8a2d.png",
-  "https://lsky.remnants.cc:2096/thumbnails/1faa86515d39349d5fab62ef9c1fe687.png",
-  "https://lsky.remnants.cc:2096/thumbnails/e380b44cfccf62ec54969f9c1acdf807.png",
-  "https://lsky.remnants.cc:2096/thumbnails/42387d0be7a067100229d83ab3edd22c.png"
+  site.images + "/i/2024/06/01/665abc6c9acd3.jpg",
+  site.images + "/thumbnails/5f9e4c3dfa528573483c958cd43527dd.png",
+  site.images + "/thumbnails/212b591e575a841d233bd742039d6cfa.png",
+  site.images + "/thumbnails/fa0cf6aaa55d2637077261b5ef13fc17.png",
+  site.images + "/thumbnails/2b566cee320b55da9ddb339a7b9e8a2d.png",
+  site.images + "/thumbnails/1faa86515d39349d5fab62ef9c1fe687.png",
+  site.images + "/thumbnails/e380b44cfccf62ec54969f9c1acdf807.png",
+  site.images + "/thumbnails/42387d0be7a067100229d83ab3edd22c.png"
 ];
 const index = ref(0);
 const showViewer = ref(false);
@@ -47,7 +48,7 @@ const setViverOnError = () => {
   nextTick(() => {
     const elements = document.querySelectorAll('.el-image-viewer__img');
     elements.forEach(element => {
-      element.setAttribute("onerror", "this.onerror=null;this.src=this.src.replace('lsky.remnants.cc', 'lskyv4.remnants.cc');");
+      element.onerror = onImageError;
     });
   });
 };
@@ -66,7 +67,7 @@ const setViverOnError = () => {
             v-for="(pic, index) in picThumbnailList"
             @click="view(index)"
             :src="pic"
-            onerror="this.onerror=null;this.src=this.src.replace('lsky.remnants.cc', 'lskyv4.remnants.cc');"
+            @error="onImageError"
             loading="lazy"/>
         <el-image-viewer
             hide-on-click-modal

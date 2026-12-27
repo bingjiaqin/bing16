@@ -1,4 +1,5 @@
 <script setup>
+import { imageUrl, fallbackUrl } from '@/config/site';
 import { PIC_LIST } from "@/components/index/PicConfig";
 import {isMobile} from "@/utils/MobileUtils";
 import { h } from 'vue'
@@ -62,7 +63,7 @@ function findMe() {
             :interval="6000">
           <el-carousel-item v-for="(item, index) in PIC_LIST" :key="index">
             <el-image
-                :src="item.src"
+                :src="imageUrl(item.src)"
                 :key="index"
                 :title="item.title"
                 class="pic"
@@ -71,7 +72,7 @@ function findMe() {
                 fit="contain">
               <template #error>
                 <el-image
-                    :src="item.src.replace('lsky.remnants.cc','lskyv4.remnants.cc')"
+                    :src="fallbackUrl(item.src)"
                     :key="index"
                     :title="item.title"
                     class="pic"

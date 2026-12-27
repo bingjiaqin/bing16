@@ -1,4 +1,5 @@
 <script setup>
+import { imageUrl, fallbackUrl } from '@/config/site';
 import { useMasonry } from '@/composables/useMasonry';
 import { DATA } from './wyzx.js';
 
@@ -25,9 +26,9 @@ const { columns } = useMasonry(() => DATA, getColumnCount);
           :key="colIndex + '-' + index"
           class="card"
       >
-        <el-image :src="item.pic">
+        <el-image :src="imageUrl(item.pic)">
           <template #error>
-            <el-image :src="item.pic.replace('lsky.remnants.cc','lskyv4.remnants.cc')">
+            <el-image :src="fallbackUrl(item.pic)">
             </el-image>
           </template>
         </el-image>

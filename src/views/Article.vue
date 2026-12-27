@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { gitalkOptions } from '@/config/site';
 import { ref, onMounted, nextTick, onUnmounted } from 'vue';
 import { useRoute } from 'vue-router';
 import TopBar from "@/components/topbar/TopBar.vue";
@@ -77,14 +78,9 @@ onMounted(() => {
         await nextTick();
         updateTitiles();
         const gitalk = new Gitalk({
-          proxy: 'https://cors-server-bingjiaqins-projects.vercel.app/github_access_token',
-          clientID: 'bd70159022856152eba3',
+          ...gitalkOptions,
           clientSecret: '00c5f2aa482dab0cad6074e4d96ccae5def604a5',
-          repo: 'bing16',      // The repository of store comments,
-          owner: 'bingjiaqin',
-          admin: ['bingjiaqin'],
           id: filePath,      // Ensure uniqueness and length less than 50
-          distractionFreeMode: false  // Facebook-like distraction free mode
         });
         gitalk.render('gitalk-container');
     } catch (error) {
