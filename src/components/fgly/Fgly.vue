@@ -1,6 +1,6 @@
 <script setup>
 import { useMasonry } from '@/composables/useMasonry';
-import { DATA } from './fgly.js';
+import articles from 'virtual:articles';
 
 const getColumnCount = (w) => {
   if (w > 1400) return 5;
@@ -10,7 +10,7 @@ const getColumnCount = (w) => {
   return 1;
 };
 
-const { columns } = useMasonry(() => DATA.itmes, getColumnCount);
+const { columns } = useMasonry(() => articles.fgly, getColumnCount);
 </script>
 
 <template>

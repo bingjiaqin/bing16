@@ -1,3 +1,13 @@
+---
+title: MyRPI
+description: 时隔多日，直到2022年中旬，该树莓派才沦为软路由，并兼具了NAS的功能。。。
+cover: https://lsky.remnants.cc:2096/i/2024/02/04/65bf993366994.jpeg
+tags:
+  - rpi
+  - ubuntu
+  - python
+order: 40
+---
 <h1 align="center">MyRPi</h1>
 
 <p align="center">

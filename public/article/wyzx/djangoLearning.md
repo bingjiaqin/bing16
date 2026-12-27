@@ -1,3 +1,11 @@
+---
+title: Django学习
+description: 新版网站（Django版），目前搁置中。。。
+cover: https://lsky.remnants.cc:2096/i/2024/02/04/65bf974c7e263.jpg
+tags:
+  - python
+order: 110
+---
 <h1 align="center">Django学习</h1>
 
 * author：QINBINGJIA

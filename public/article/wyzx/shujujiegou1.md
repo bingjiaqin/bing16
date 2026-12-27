@@ -1,3 +1,12 @@
+---
+title: 数据结构-1
+description: 根据邓老师数据结构课程整理。
+cover: https://lsky.remnants.cc:2096/i/2024/02/04/65bf9732637d5.png
+tags:
+  - c++
+  - python
+order: 130
+---
 <h1 align="center">数据结构-1</h1>
 
 ## 绪论

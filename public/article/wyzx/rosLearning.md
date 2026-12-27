@@ -1,3 +1,14 @@
+---
+title: ROS平台简易教程
+description: 结合个人在SRT项目中的使用情况完成。
+cover: https://lsky.remnants.cc:2096/i/2024/02/04/65bf970018175.jpg
+tags:
+  - python
+  - c++
+  - ubuntu
+  - ros
+order: 60
+---
 <h1 align="center">ROS平台简易教程</h1>
 
 <p align="center">

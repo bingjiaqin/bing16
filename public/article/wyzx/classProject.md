@@ -1,3 +1,14 @@
+---
+title: 基于XY双轴移动LED的图片再现装置
+description: 个人的智能硬件与智能系统小组项目。目前第二版封装完毕。
+cover: https://lsky.remnants.cc:2096/i/2024/02/04/65bf937be6588.jpg
+tags:
+  - machine
+  - art
+  - python
+  - arduino
+order: 30
+---
 <h1 align="center">ClassProject：基于XY双轴移动LED的图片再现装置</h1>
 
 <p align="center">

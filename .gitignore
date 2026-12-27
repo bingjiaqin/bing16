@@ -26,3 +26,10 @@ coverage
 *.njsproj
 *.sln
 *.sw?
+
+# Vite output, except the small legacy Pages entry point
+/docs/*
+!/docs/index.html
+/auto-imports.d.ts
+/components.d.ts
+*.js1

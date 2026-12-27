@@ -1,4 +1,5 @@
 <script setup>
+import { vNearImage } from '@/utils/nearImage';
 import { site, onImageError } from '@/config/site';
 import {isMobile} from "@/utils/MobileUtils";
 import {ref,nextTick} from "vue";
@@ -66,7 +67,9 @@ const setViverOnError = () => {
             :class="{smallPic: index !== 0, mainPic: index === 0}"
             v-for="(pic, index) in picThumbnailList"
             @click="view(index)"
-            :src="pic"
+            v-near-image="pic"
+            :key="pic"
+            decoding="async"
             @error="onImageError"
             loading="lazy"/>
         <el-image-viewer
@@ -118,6 +121,7 @@ const setViverOnError = () => {
   transform: translateY(-50%);
 }
 .mainPic {
+  aspect-ratio: auto 3 / 2;
   width: 100%;
 }
 .smallPic {

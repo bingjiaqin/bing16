@@ -2,10 +2,23 @@
 import { imageUrl, fallbackUrl } from '@/config/site';
 import { PIC_LIST } from "@/components/index/PicConfig";
 import {isMobile} from "@/utils/MobileUtils";
-import { h } from 'vue'
+import { h, ref } from 'vue'
 import { ElMessageBox, ElNotification } from 'element-plus'
 
 const mobile = isMobile()
+
+// Mount the first slide immediately. Only warm one slide ahead.
+const active = ref(0)
+const visible = ref(new Set([0]))
+function changeSlide(index) {
+  active.value = index
+  visible.value.add(index)
+  warmNext(index)
+}
+function warmNext(index) {
+  if (index !== active.value || navigator.connection?.saveData) return
+  visible.value.add((index + 1) % PIC_LIST.length)
+}
 
 function showInfo() {
   ElMessageBox({
@@ -60,15 +73,19 @@ function findMe() {
             :height="mobile ? '260px' : '450px'"
             indicator-position="outside"
             arrow="never"
-            :interval="6000">
+            :interval="6000"
+            @change="changeSlide">
           <el-carousel-item v-for="(item, index) in PIC_LIST" :key="index">
             <el-image
+                v-if="visible.has(index)"
                 :src="imageUrl(item.src)"
+                :fetchpriority="index === active ? 'high' : 'low'"
+                @load="warmNext(index)"
                 :key="index"
                 :title="item.title"
                 class="pic"
                 :class="{mobile:mobile, notMobile:!mobile}"
-                loading="lazy"
+                decoding="async"
                 fit="contain">
               <template #error>
                 <el-image
@@ -77,7 +94,7 @@ function findMe() {
                     :title="item.title"
                     class="pic"
                     :class="{mobile:mobile, notMobile:!mobile}"
-                    loading="lazy"
+                    decoding="async"
                     fit="contain">
                 </el-image>
               </template>

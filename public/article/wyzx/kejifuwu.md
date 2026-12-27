@@ -1,3 +1,10 @@
+---
+title: Bing16的柯基小店
+description: 一些在科服修电脑的经验总结。
+cover: https://lsky.remnants.cc:2096/i/2024/02/04/65bf9732637d5.png
+tags: []
+order: 70
+---
 <h1 align="center">Bing16的柯基小店</h1>
 
 - author：QINBINGJIA

@@ -1,3 +1,11 @@
+---
+title: Openclaw安装
+description: 记录在Mac上部署Docker版本Openclaw的过程。
+cover: https://lsky.remnants.cc:2096/i/2026/03/22/69bfb1a646c1d.png
+tags:
+  - openclaw
+order: 10
+---
 # Mac 上基于 Docker 安装 OpenClaw 指南
 
 > 更新日期：2026-03-22

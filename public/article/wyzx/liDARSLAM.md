@@ -1,3 +1,11 @@
+---
+title: 激光SLAM
+description: 参考b站视频激光SLAM及论文绪论部分的整理。
+cover: https://lsky.remnants.cc:2096/i/2024/02/04/65bf99050dd15.png
+tags:
+  - c++
+order: 120
+---
 <h1 align="center">激光SLAM</h1>
 
 * author：QINBINGJIA

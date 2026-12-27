@@ -1,0 +1,24 @@
+[
+  {
+    "title": "一个网页制作作业",
+    "pic": "https://lsky.remnants.cc:2096/i/2024/02/04/65bf9573a9f31.jpg",
+    "intro": "初次学习网页制作的时候的课程作业，部分资源做了些许修改。",
+    "href": "wyzx/哆啦世界/welcome.html",
+    "tags": [
+      "html"
+    ],
+    "type": "",
+    "order": 20
+  },
+  {
+    "title": "IV2017-2019",
+    "pic": "https://lsky.remnants.cc:2096/i/2024/02/04/65bf974c7e263.jpg",
+    "intro": "统计2017-2019欧洲学校在IEEE上的IV论文数量。",
+    "href": "/article/wyzx/IV.html",
+    "tags": [
+      "python"
+    ],
+    "type": "",
+    "order": 140
+  }
+]

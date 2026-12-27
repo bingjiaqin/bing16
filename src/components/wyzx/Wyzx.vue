@@ -1,7 +1,7 @@
 <script setup>
 import { imageUrl, fallbackUrl } from '@/config/site';
 import { useMasonry } from '@/composables/useMasonry';
-import { DATA } from './wyzx.js';
+import articles from 'virtual:articles';
 
 const getColumnCount = (w) => {
   if (w > 1400) return 5;
@@ -11,7 +11,7 @@ const getColumnCount = (w) => {
   return 1;
 };
 
-const { columns } = useMasonry(() => DATA, getColumnCount);
+const { columns } = useMasonry(() => articles.wyzx, getColumnCount);
 </script>
 
 <template>
@@ -26,9 +26,10 @@ const { columns } = useMasonry(() => DATA, getColumnCount);
           :key="colIndex + '-' + index"
           class="card"
       >
-        <el-image :src="imageUrl(item.pic)">
+        <el-image v-if="item.pic" :src="imageUrl(item.pic)" :alt="item.title"
+                  :loading="index === 0 ? 'eager' : 'lazy'" decoding="async">
           <template #error>
-            <el-image :src="fallbackUrl(item.pic)">
+            <el-image :src="fallbackUrl(item.pic)" :alt="item.title" loading="lazy" decoding="async">
             </el-image>
           </template>
         </el-image>

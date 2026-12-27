@@ -1,3 +1,11 @@
+---
+title: Livox_LOAM学习
+description: 基于固态激光雷达与的定位建图工作。
+cover: https://lsky.remnants.cc:2096/i/2024/02/04/65bf99050dd15.png
+tags:
+  - c++
+order: 100
+---
 <h1 align="center">Livox-LOAM学习</h1>
 
 * author：QINBINGJIA

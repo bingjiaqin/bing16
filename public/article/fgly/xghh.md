@@ -1,3 +1,9 @@
+---
+title: 写给黄淮
+description: 你是我患得患失的梦，我是你可有可无的人。
+group: 音乐
+order: 30
+---
 <h1 align="center">写给黄淮</h1>
 
 ## 2019-02-13

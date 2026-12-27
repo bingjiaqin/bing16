@@ -1,3 +1,11 @@
+---
+title: 基于安卓+某app的自动位置记录脚本
+description: 记录某app上距离固定三点的距离，通过求三个圆的交点求确定坐标。
+cover: https://lsky.remnants.cc:2096/i/2024/02/04/65bf974c7e263.jpg
+tags:
+  - python
+order: 80
+---
 <h1 align="center">基于安卓+某app的自动位置记录脚本</h1>
 
 - author：QINBINGJIA

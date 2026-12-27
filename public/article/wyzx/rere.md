@@ -1,3 +1,13 @@
+---
+title: ReRe-未来之书
+description: 比赛项目，目前搁置。。。
+cover: https://lsky.remnants.cc:2096/i/2024/02/04/65bf9655da853.jpg
+tags:
+  - art
+  - machine
+  - arduino
+order: 50
+---
 <h1 align="center">ReRe-未来之书</h1>
 
 <p align="center">

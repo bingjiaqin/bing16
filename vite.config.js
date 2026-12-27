@@ -1,3 +1,4 @@
+import articles from './scripts/articles.mjs'
 import { fileURLToPath, URL } from 'node:url'
 
 import { defineConfig } from 'vite'
@@ -16,6 +17,7 @@ export default defineConfig(({ command, mode }) => {
   }
   return {
     plugins: [
+      articles(),
       vue(),
       AutoImport({
         resolvers: [ElementPlusResolver()]}

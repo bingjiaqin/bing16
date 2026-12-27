@@ -189,6 +189,8 @@ const loadGitalk = () => {
         <div>
           <el-image
             v-if="item.pic"
+            loading="lazy"
+            decoding="async"
             :src="imageUrl(item.pic)"
             :title="item.title"
             style="padding-left: 2em; width: 300px"

@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { splitArticle } from '@/utils/frontMatter.mjs';
 import { gitalkOptions } from '@/config/site';
 import { ref, onMounted, nextTick, onUnmounted } from 'vue';
 import { useRoute } from 'vue-router';
@@ -72,7 +73,7 @@ onMounted(() => {
     try {
         const response = await fetch(filePath);
         if (!response.ok) throw new Error('Failed to load the file');
-        markdown.value = await response.text();
+        markdown.value = splitArticle(await response.text()).body;
         const rootStart = path.indexOf('/', 1);
         root.value = path.substring(rootStart, path.indexOf('/', rootStart + 1));
         await nextTick();

@@ -1,3 +1,11 @@
+---
+title: PreScan学习
+description: ""
+cover: https://lsky.remnants.cc:2096/i/2024/02/05/65c0e66db9ce6.png
+tags:
+  - ros
+order: 150
+---
 <h1 align="center">PreScan学习</h1>
 
 * author：QINBINGJIA

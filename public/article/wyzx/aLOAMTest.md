@@ -1,3 +1,11 @@
+---
+title: A-LOAM安装测试
+description: 在Ubuntu16.04上安装A-LOAM相关平台并测试。
+cover: https://lsky.remnants.cc:2096/i/2024/02/04/65bf99050dd15.png
+tags:
+  - c++
+order: 90
+---
 <h1 align="center">A-LOAM安装测试</h1>
 
 - author：QINBINGJIA

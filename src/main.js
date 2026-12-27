@@ -17,6 +17,17 @@ VueMarkdownEditor.use(vuepressTheme, {
     Prism,
 });
 
+// Set loading hints before the Markdown preview creates its image elements.
+VueMarkdownEditor.xss.extend({ whiteList: { img: ['loading', 'decoding'] } });
+VueMarkdownEditor.vMdParser.extendMarkdown(md => {
+    const renderImage = md.renderer.rules.image;
+    md.renderer.rules.image = (tokens, index, ...args) => {
+        tokens[index].attrSet('loading', 'lazy');
+        tokens[index].attrSet('decoding', 'async');
+        return renderImage(tokens, index, ...args);
+    };
+});
+
 const app = createApp(App)
 
 import router from './router/index'

@@ -2,7 +2,7 @@
 
 [在线阅读](https://remnants.cc/) · [随思乱想](https://remnants.cc/#/sslx) · [发布服务](https://github.com/bingjiaqin/bing16Service)
 
-Bing16 是用 Vue 3、Vue Router、Element Plus 和 Vite 构建的静态博客。文章正文是 Markdown 文件，文章索引和随想保存在 Git 仓库里。浏览内容只需要静态站点。Gitalk 负责 GitHub 登录和评论，独立的 Go 服务负责把新随想写回本仓库。
+Bing16 是用 Vue 3、Vue Router、Element Plus 和 Vite 构建的静态博客。文章正文是 Markdown 文件，文章索引在构建时生成，随想保存在 Git 仓库里。浏览内容只需要静态站点。Gitalk 负责 GitHub 登录和评论，独立的 Go 服务负责把新随想写回本仓库。
 
 ## 本地运行
 
@@ -26,9 +26,9 @@ npm run dev -- --host 127.0.0.1
 | 页面 | 地址示例 | 维护位置 |
 | --- | --- | --- |
 | 主页 | [#/](https://remnants.cc/#/) | [Index.vue](src/components/index/Index.vue) 控制欢迎页和分屏顺序，[PicConfig.js](src/components/index/PicConfig.js) 管理图片 |
-| 乌有之乡 | [#/wyzx](https://remnants.cc/#/wyzx) | [wyzx.js](src/components/wyzx/wyzx.js) 保存技术文章、项目和外链卡片 |
+| 乌有之乡 | [#/wyzx](https://remnants.cc/#/wyzx) | [技术文章](public/article/wyzx) 与 [HTML 项目](public/article/wyzx/links.json) |
 | 随思乱想 | [#/sslx](https://remnants.cc/#/sslx) | [Sslx.vue](src/components/sslx/Sslx.vue) 处理搜索、年份筛选、评论和发布，[sslx.js](src/components/sslx/sslx.js) 保存内容 |
-| 浮光掠影 | [#/fgly](https://remnants.cc/#/fgly) | [fgly.js](src/components/fgly/fgly.js) 保存书影音和随感索引 |
+| 浮光掠影 | [#/fgly](https://remnants.cc/#/fgly) | [书影音和随感](public/article/fgly) |
 | 关于 | [#/about](https://remnants.cc/#/about) | [Intro.vue](src/components/intro/Intro.vue) |
 | 文章详情 | [#/article/wyzx/macos-docker-openclaw](https://remnants.cc/#/article/wyzx/macos-docker-openclaw) | [Article.vue](src/views/Article.vue) 加载正文，生成目录并挂载评论 |
 
@@ -36,26 +36,32 @@ npm run dev -- --host 127.0.0.1
 
 ## 新增或修改文章
 
-以“乌有之乡”为例，正文和列表索引需要一起维护。
+新增文章只需提交一个 Markdown 文件。技术文章放在 `public/article/wyzx/`，书影音和随感放在 `public/article/fgly/`。开发和构建时，[Vite 索引插件](scripts/articles.mjs) 扫描这两个目录的直接子文件，按文件名生成文章链接。原来的 `wyzx.js` 和 `fgly.js` 仅留作历史参考，不再参与前端构建。
 
-1. 在 [public/article/wyzx](public/article/wyzx) 新建 `example.md`。正文里的二到五级标题会出现在文章目录中。
-2. 把下列对象加入 [wyzx.js](src/components/wyzx/wyzx.js) 的 `DATA` 数组，换成真实封面地址。相邻对象之间用逗号分隔。
-3. 打开 `/#/wyzx` 检查卡片，再进入 `/#/article/wyzx/example` 检查正文、目录和图片。提交时同时包含正文和索引。
+以 `public/article/wyzx/example.md` 为例，文件开头可写 YAML 元数据。元数据不会显示在阅读页。
 
-```json
-{
-  "title": "示例文章",
-  "pic": "/favicon.ico",
-  "intro": "文章简介",
-  "href": "wyzx/example",
-  "tags": ["笔记"],
-  "type": "md"
-}
+```markdown
+---
+title: 示例文章
+date: 2026-12-27
+description: 文章简介
+cover: /favicon.ico
+tags: [Vue, 笔记]
+---
+
+# 示例文章
+
+正文从这里开始。
 ```
 
-- `type: "md"` 时，`href` 省略 `article/` 和 `.md`。详情页会请求 `/article/wyzx/example.md`。其他类型直接打开 `href`，适合独立 HTML 页面或外链。
-- “浮光掠影”的正文放在 [public/article/fgly](public/article/fgly)，索引使用 `DATA.itmes`，卡片分类用 `group`。当前源码确实拼作 `itmes`，单独改成 `items` 会导致列表读取失败。
-- Gitalk 使用正文路径作为文章评论标识。修改已有文章的路径前要考虑原评论的关联。
+- `title` 缺省时取第一个一级标题，找不到时用文件名。技术文章可省略封面。浮光掠影用 `group: 书籍` 等字段指定分类，默认“随感”。
+- 先按 `order` 从小到大排列，默认 0。旧文章用显式序号保持原有顺序。相同序号内按 `date` 从新到旧，再按路径排列。
+- 独立 HTML 项目保留在 [links.json](public/article/wyzx/links.json)。修改已有 Markdown 文件名会改变链接和 Gitalk 评论标识。
+- 打开 `/#/wyzx` 和 `/#/article/wyzx/example` 核对卡片、正文和图片。可用 `node --test tests/articles.test.mjs` 测试索引生成。
+
+## 图片加载
+
+首页优先加载第一张图，首图加载后预取下一张，浏览器开启节省流量模式时不主动预取。摄影区靠近视口才请求缩略图，点击后使用原图。卡片首行优先，其余卡片、随想配图和 Markdown 图片使用延迟加载。主图床和备用图床保持不变。
 
 ## 随想如何发布
 
@@ -90,14 +96,14 @@ npm run dev -- --host 127.0.0.1
 
 ## 构建与预览
 
-[package.json](package.json) 定义命令，[vite.config.js](vite.config.js) 根据模式选择资源路径。两种构建都会写入 Git 已跟踪的 `docs/`，后一种会覆盖前一种。日常改内容请编辑 `src/` 和 `public/`。
+[package.json](package.json) 定义命令，[vite.config.js](vite.config.js) 根据模式选择资源路径。Cloudflare Pages 构建到 `docs/`。该目录仅跟踪旧 GitHub Pages 的跳转页 `index.html`，旧的 Hash 链接会跳转到正式域名。日常改内容请编辑 `src/` 和 `public/`。
 
 | 用途 | 构建 | 资源前缀 | 预览 |
 | --- | --- | --- | --- |
 | 正式域名 / Cloudflare Pages | `npm run cfbuild` | `/` | `npm run preview -- --mode cf` |
 | GitHub Pages 项目路径 | `npm run build` | `/bing16/` | `npm run preview -- --mode gh` |
 
-只想检查构建时，可用 `npm run cfbuild -- --outDir dist` 输出到 Git 忽略的目录。用 `npm run preview -- --mode cf --outDir dist` 预览。发布前检查 `git status --short`，避免误提交另一种模式的产物。
+本地构建请使用 `npm run cfbuild -- --outDir dist` 输出到 Git 忽略的目录。用 `npm run preview -- --mode cf --outDir dist` 预览。不带输出参数的构建会覆盖本地跳转页，勿将构建生成的 `docs/index.html` 提交到 Git。
 
 子路径部署时要额外验证文章详情。当前 `Article.vue` 从站点根路径请求 `/article/…`，不会自动带上 `/bing16/`。本地预览时，同一篇 `macos-docker-openclaw.md` 在根路径模式返回 200，子路径模式下按当前代码请求返回 404。部署到项目子路径前，需让正文请求也使用 Vite 的 `import.meta.env.BASE_URL` 或配置相应的静态文件映射。
 
@@ -108,7 +114,7 @@ npm run dev -- --host 127.0.0.1
 | GitHub 提示 redirect_uri 不匹配 | Gitalk 以当前页面地址发起登录。前台用 `https://remnants.cc/#/sslx`，端口 2096 用于发布接口。核对 OAuth 应用登记的回调地址和请求里的协议、域名、端口及路径。 |
 | 浏览器拦截跨域请求 | 检查 OPTIONS 是否返回 204，允许来源是否为 `https://remnants.cc`，允许头是否明确包含 `Authorization` 和 `Content-Type`。当前由 Go 服务处理跨域。 |
 | 发布返回 401、403 或 503 | 分别检查登录令牌、管理员身份、GitHub 连接和后端发布日志。 |
-| 文章在列表中但打不开 | 检查 `href` 与实际文件名的大小写、扩展名和栏目目录。 |
+| 文章在列表中但打不开 | 检查 Markdown 文件名的大小写、扩展名和栏目目录。 |
 | 页面更新后仍显示旧内容 | 对照 GitHub 最新提交与 Pages 实际部署的提交，再检查缓存。 |
 
 **凭据安全**：前端打包文件可被访客读取。当前两个 Gitalk 初始化位置仍包含客户端密钥，维护时应迁移到受控服务端并轮换。不要把真实密钥、访问令牌、SSH 私钥或带授权信息的日志写入文档和提交记录。
