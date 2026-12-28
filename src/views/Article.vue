@@ -181,16 +181,16 @@ loadTxtFile();
       <el-main class="mainPage">
         <div class="article">
           <div class="float-btns">
-            <div class="directory"
+            <button class="directory" v-if="titles?.length" aria-label="文章目录" :aria-expanded="showDir"
               @click="showDir=!showDir"
-              :style="{ 'background-color': showDir ? '#fffaf9' : ''}">
+              :style="{ 'background-color': showDir ? 'var(--tint)' : ''}">
               <el-icon style="color: var(--el-color-primary);"><Memo /></el-icon>
-            </div>
-            <div class="backtop-btn"
+            </button>
+            <button class="backtop-btn" aria-label="回到顶部"
               v-show="showBacktop"
               @click="scrollToTop">
               <el-icon style="color: var(--el-color-primary);"><CaretTop /></el-icon>
-            </div>
+            </button>
           </div>
           <div class="directory-box"
             :class="{ 'is-visible': showDir }"
@@ -261,14 +261,15 @@ loadTxtFile();
 .article {
     max-width: 850px;
     margin: auto;
-    padding: 0 2rem;
+    padding: 0;
     
     --article-inset: 2.5rem;
     @media (max-width: 959px) { --article-inset: 2rem; }
-    @media (max-width: 419px) { --article-inset: 1.5rem; }
+    @media (max-width: 419px) { --article-inset: var(--gutter); }
 
     .article-edit {
       margin-inline-start: var(--article-inset);
+      margin-top: 12px;
     }
 
     :deep(.vuepress-markdown-body) {
@@ -276,6 +277,8 @@ loadTxtFile();
       background-color: var(--color-background);
       color: var(--color-text);
     }
+
+    #gitalk-container { margin-inline: var(--article-inset); }
 
     .float-btns {
       position: fixed;
@@ -290,9 +293,9 @@ loadTxtFile();
 
     .backtop-btn,
     .directory {
-      width: 40px;
-      height: 40px;
-      background: var(--color-background);
+      width: 44px;
+      height: 44px;
+      background: var(--surface);
       border: 1px solid var(--color-border);
       border-radius: 50%;
       display: flex;
@@ -332,14 +335,16 @@ loadTxtFile();
     .directory-box {
       position: fixed;
       z-index: 998;
-      background: rgba(0, 0, 0, 0.5);
+      background: var(--surface);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       padding: 12px 0;
       border-radius: 16px;
-      width: 300px;
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      width: min(300px, calc(100vw - 20px));
+      max-height: 60vh;
+      overflow: auto;
+      box-shadow: var(--shadow-panel);
+      border: 1px solid var(--line);
       opacity: 0;
       transform: translateY(8px) scale(0.97);
       transform-origin: bottom right;
@@ -363,7 +368,7 @@ loadTxtFile();
     }
 
     .directory-item a {
-      color: rgba(255, 255, 255, 0.85);
+      color: var(--color-text);
       display: block;
       transition: color 150ms ease;
       overflow: hidden;
@@ -372,12 +377,12 @@ loadTxtFile();
     }
 
     .directory-item:hover {
-      background: rgba(234, 88, 87, 0.45);
+      background: var(--tint);
       transform: translateX(2px);
     }
 
     .directory-item:hover a {
-      color: #fff;
+      color: var(--accent);
     }
   }
 </style>

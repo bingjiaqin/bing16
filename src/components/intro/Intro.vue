@@ -38,7 +38,10 @@
 
 <style scoped>
 .content {
-  padding: 100px 60px;
+  padding: 104px var(--gutter) 48px;
+  max-width: 880px;
+  margin: auto;
+  line-height: 1.9;
 }
 h3 {
   margin-top: 30px;

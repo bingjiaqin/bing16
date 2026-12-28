@@ -1,0 +1,108 @@
+.publish-note { overflow-wrap: anywhere; }
+.workspace {
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--gutter);
+  gap: 8px;
+}
+.workspace header { padding: 12px 0; flex-wrap: wrap; }
+.back, .status, figure, .panel-head { display: flex; align-items: center; gap: 8px; }
+.back { min-height: 44px; padding-right: 8px; white-space: nowrap; }
+.back svg { width: 16px; height: 16px; pointer-events: none; }
+.status { margin-right: auto; gap: 16px; overflow-wrap: anywhere; }
+.status small { display: inline-flex; align-items: center; gap: 6px; }
+.status small::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ce8a20;
+}
+.status .synced::before { background: var(--success); }
+.status .warning::before { background: var(--danger); }
+.workspace header .status a { color: var(--accent); }
+.workspace small, .workspace footer { color: var(--muted); font-size: 13px; }
+.workspace footer { padding-bottom: 12px; overflow-wrap: anywhere; }
+.workspace input.title {
+  font-size: clamp(24px, 3vw, 28px);
+  color: var(--color-heading);
+  border: 0;
+  font-weight: 600;
+  width: 100%;
+  padding: 8px 0;
+  background: transparent;
+}
+.workspace nav {
+  display: flex;
+  flex-shrink: 0;
+  padding: 4px;
+  gap: 4px;
+  background: var(--soft);
+  border-radius: var(--radius-card);
+}
+.workspace nav button {
+  background: transparent;
+  border: none;
+  padding: 0;
+  min-width: 44px;
+}
+.workspace nav button:hover:not(:disabled) { background: var(--surface); color: var(--accent); }
+.workspace nav svg { width: 19px; height: 19px; }
+.workspace nav b { font: bold 18px Georgia,serif; }
+.workspace nav .quote { font-size: 29px; transform: translateY(5px); }
+.workspace nav .toggle { display: none; color: var(--accent); }
+.workspace nav .image-button { padding-inline: 12px; }
+.workspace section { display: flex; flex: 1; min-height: 260px; border-block: 1px solid var(--line); }
+.workspace section > textarea, .workspace .render {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  background: var(--color-background);
+}
+.workspace section > textarea {
+  resize: none;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-radius: 0;
+  font: 16px/1.9 var(--font-cn);
+  padding: 24px;
+  caret-color: var(--accent);
+  outline-offset: -2px;
+}
+.workspace .render :deep(.vuepress-markdown-body:not(.custom)) { padding: 24px; }
+.workspace aside {
+  width: 312px;
+  max-width: 100%;
+  padding: 20px;
+  background: var(--surface);
+  border-left: 1px solid var(--line);
+  overflow: auto;
+}
+.panel-head { justify-content: space-between; }
+.workspace label, .workspace aside > h3 { display: block; margin: 16px 0 8px; }
+.workspace label > * { display: block; width: 100%; margin-top: 4px; }
+.workspace figure img { width: 60px; height: 60px; object-fit: cover; border-radius: var(--radius-control); }
+.workspace figure { margin: 8px 0; }
+.workspace details, .workspace p[role=alert] { padding: 12px; background: var(--tint); border-radius: var(--radius-control); }
+.workspace pre { max-height: 20vh; overflow: auto; white-space: pre-wrap; }
+@media (max-width: 1050px) {
+  .workspace aside { position: fixed; inset: 0 0 0 auto; box-shadow: var(--shadow-panel); z-index: 2; }
+}
+@media (max-width: 750px) {
+  .workspace { gap: 4px; padding-inline: 12px; }
+  .workspace header { gap: 0 6px; padding: 8px 0 0; }
+  .workspace header button { padding-inline: clamp(8px, 2.6vw, 14px); }
+  .back { margin-right: auto; }
+  .status { order: 9; width: 100%; gap: 12px; }
+  .workspace header .status a { font-size: 14px; flex: none; }
+  .workspace nav { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0; padding: 0; }
+  .workspace nav button, .workspace nav .image-button { min-width: 0; min-height: 44px; padding: 0; }
+  .workspace nav .toggle { display: inline-flex; }
+  .workspace .image-button span { display: none; }
+  .workspace .hint { padding: 4px 0; line-height: 1.5; font-size: 12px; }
+  .workspace section > textarea { padding: 12px 4px; border: 0; }
+  .workspace .render :deep(.vuepress-markdown-body:not(.custom)) { padding: 12px 4px; }
+  .workspace .render, .workspace .preview > textarea { display: none; }
+  .workspace .preview .render { display: block; }
+}

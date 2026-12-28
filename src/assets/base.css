@@ -94,9 +94,9 @@ body {
   height: calc(100vh - var(--vh-offset, 0px));
   color: var(--color-text);
   background: var(--color-background);
-  transition: color 0.5s, background-color 0.5s;
+  transition: color var(--motion), background-color var(--motion);
   line-height: 1.6;
-  font-size: 17px;
+  font-size: 16px;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

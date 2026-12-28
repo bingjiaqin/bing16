@@ -173,4 +173,10 @@ main {
 .dot:hover .dot-tip {
   opacity: 1;
 }
+@media (max-width: 768px) {
+  .page-dots { right: 12px; }
+  .dot { width: 8px; height: 8px; }
+}
+.index :deep(.mainPic) { border-radius: var(--radius-card); }
+.index :deep(.text i) { font-size: 14px; color: var(--muted); }
 </style>

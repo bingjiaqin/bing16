@@ -1,0 +1,53 @@
+// Shared sizing for native controls, component-library buttons and text links.
+:is(.paper button, .author > *, .card-actions > *, .el-button:not(.is-link,.menu_button), .gt-container .gt-btn) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--control-height);
+  padding: 0 14px;
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--color-text);
+  font: 500 15px/1.4 var(--font-cn);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--motion), background var(--motion), border-color var(--motion);
+  &:hover:not(:disabled) {
+    background: var(--tint);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  &:disabled { cursor: default; opacity: .55; }
+}
+:is(.paper button.primary, .author button, .el-button.el-button--primary:not(.is-link), .gt-container .gt-btn-public) {
+  background: var(--action);
+  border-color: var(--action);
+  color: white;
+  &:hover:not(:disabled) { background: var(--action-hover); border-color: var(--action-hover); color: white; }
+}
+:is(.el-button.el-button--danger:not(.is-link)) {
+  background: #b72438;
+  border-color: #b72438;
+  color: white;
+  &:hover:not(:disabled) { background: #951d2e; border-color: #951d2e; color: white; }
+}
+:is(.author a, .card-actions > *, .paper button.quiet) {
+  color: var(--accent);
+  border-color: transparent;
+  background: transparent;
+  padding-inline: 12px;
+  &:hover:not(:disabled) { background: var(--tint); border-color: transparent; }
+}
+.paper button.remove {
+  color: var(--danger);
+  min-width: 44px;
+  min-height: 44px;
+  &:hover:not(:disabled) { color: var(--danger); }
+}
+.el-input__wrapper, .el-textarea__inner {
+  background: var(--surface);
+  border-radius: var(--radius-control);
+}
+.el-input__wrapper { min-height: var(--control-height); }

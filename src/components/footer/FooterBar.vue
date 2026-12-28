@@ -12,7 +12,7 @@ import { site } from '@/config/site';
 <style scoped>
 .footer {
   width: 100%;
-  padding: 40px 60px 20px;
+  padding: 32px var(--gutter) 20px;
   text-align: right;
   z-index: 99;
   font-size: 13px;
@@ -22,7 +22,7 @@ import { site } from '@/config/site';
     opacity: 0.7;
   }
 
-  a {
+  & a {
     color: inherit;
     &:hover {
       color: var(--color-primary);

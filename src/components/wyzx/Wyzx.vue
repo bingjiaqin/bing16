@@ -41,17 +41,16 @@ const { columns } = useMasonry(() => articles.wyzx, getColumnCount);
         </el-image>
         <div class="card-body">
           <h3 class="card-title">{{ item.title }}</h3>
-          <div class="bottom">
-            <time class="time">{{ item.intro }}</time>
-          </div>
-          <div v-if="item.type==='md'">
+          <p v-if="item.intro" class="summary">{{ item.intro }}</p>
+          <time v-if="item.date" :datetime="item.date">{{ item.date }}</time>
+          <div class="card-actions" v-if="item.type==='md'">
             <router-link :to="{ path: `/article/${item.href}` }" target="_blank">查看</router-link>
             <button v-if="admin" class="edit-article" :disabled="busy"
                     :aria-busy="editing === item.href" @click="start(null, item.href)">
               {{ editing === item.href ? '打开中' : '编辑' }}
             </button>
           </div>
-          <div v-else>
+          <div v-else class="card-actions">
             <a :href="item.href" target="_blank" rel="noopener noreferrer">查看</a>
           </div>
         </div>

@@ -1,0 +1,37 @@
+:is(.article, .workspace .render) .vuepress-markdown-body:not(.custom) {
+  font: 16px/1.9 var(--font-cn);
+  color: var(--color-text);
+  background: var(--color-background);
+  overflow-wrap: anywhere;
+  p, li { line-height: 1.9; }
+  p { margin-block: 1em; }
+  strong { font-weight: 700; }
+  h1, h2, h3, h4, h5, h6 {
+    margin: 1.6em 0 .7em;
+    color: var(--color-heading);
+    font-weight: 600;
+    line-height: 1.5;
+    border: 0;
+    padding: 0;
+  }
+  h1 { font-size: clamp(24px, 3vw, 28px); }
+  h2 { font-size: 22px; }
+  h3 { font-size: 19px; }
+  > :first-child { margin-top: 0; }
+  a { color: var(--accent); }
+  img { max-width: 100%; height: auto; border-radius: var(--radius-card); vertical-align: middle; }
+  blockquote {
+    border-left: 3px solid var(--color-primary);
+    background: var(--soft);
+    border-radius: 0 var(--radius-control) var(--radius-control) 0;
+    padding: 12px 20px;
+    color: var(--color-text);
+    p { margin: 0; }
+  }
+  code, pre, pre * { font-family: var(--font-mono); }
+  :not(pre) > code { color: var(--accent); background: var(--soft); border-radius: 4px; }
+  pre, div[class*="v-md-prism-"] { border-radius: var(--radius-card); }
+  table tr { background: var(--surface); }
+  table tr:nth-child(2n) { background: var(--soft); }
+  th, td, tr { border-color: var(--line); }
+}

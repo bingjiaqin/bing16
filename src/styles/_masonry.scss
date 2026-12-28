@@ -1,74 +1,51 @@
-/* Masonry layout using flexbox with manual column distribution */
-.masonry {
+.masonry, .masonry-col {
   display: flex;
-  gap: 36px;
-  padding: 120px 60px 40px;
+  gap: clamp(16px, 2vw, 28px);
+}
+.masonry {
+  padding: 104px var(--gutter) 40px;
   align-items: flex-start;
 }
-
-.masonry-col {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 36px;
-  min-width: 0;
-}
-
-.masonry-col .card {
-  border: 0;
-  border-radius: 8px;
+.masonry-col { flex: 1; min-width: 0; flex-direction: column; }
+.masonry .card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
   overflow: hidden;
-  box-shadow: 4px 4px 10px var(--color-shadow),
-              -4px -4px 10px var(--color-light);
-  transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
-  text-align: center;
-
-  &:hover {
-    transform: translateY(-4px);
-    box-shadow: 8px 8px 20px var(--color-shadow),
-                -4px -4px 12px var(--color-light);
-  }
+  box-shadow: var(--shadow-card);
+  transition: transform var(--motion), box-shadow var(--motion);
 }
-
-/* 卡片内部 padding */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .masonry .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-panel); }
+}
+.card > .el-image { display: block; width: 100%; }
 .card-body {
-  padding: 14px;
+  padding: 20px 20px 8px;
+  overflow-wrap: anywhere;
 }
-
-.card-title {
-  margin-bottom: 16px;
+.card-title { font-size: 19px; margin-bottom: 8px; }
+.summary { font-size: 15px; margin-bottom: 12px; }
+.card-body time { color: var(--muted); font-size: 13px; }
+.card-body .tag { margin-right: 8px; }
+.card-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
+  padding-top: 4px;
 }
-
-.card-body .bottom {
-  margin-bottom: 16px;
+.card-actions a { margin-left: -12px; }
+.card-actions button { margin-left: auto; }
+.author {
+  padding: 96px var(--gutter) 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
-
-.card-group {
-  margin-bottom: 16px;
-  color: var(--el-text-color-secondary, #999);
-}
-
-@media (max-width: 1400px) {
-  .masonry { padding: 120px 60px 40px; }
-}
-@media (max-width: 992px) {
-  .masonry { padding: 120px 60px 30px; }
-}
-@media (max-width: 576px) {
-  .masonry { padding: 100px 60px 20px; }
-}
-
-.author { padding: 110px 60px 0; display: flex; align-items: center; gap: 20px; }
 .author + .masonry { padding-top: 20px; }
-.author button, .card-body button { cursor: pointer; color: var(--el-color-primary); background: transparent; border: none; font: inherit; padding: 6px 12px; }
-.author button { border: 1px solid; border-radius: 6px; }
-.author a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; }
-
-.card-body .edit-article {
-  position: relative;
-  padding-left: 1.6em;
-  min-height: 44px;
-}
+.card-actions .edit-article { position: relative; margin-right: -12px; }
+.card-actions .edit-article[aria-busy="true"] { opacity: 1; padding-left: 1.6em; }
 .edit-article:disabled { cursor: wait; }
 .edit-article:disabled:not([aria-busy="true"]) { opacity: .5; }
 .edit-article[aria-busy="true"]::before {

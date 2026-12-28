@@ -33,6 +33,7 @@ const app = createApp(App)
 import router from './router/index'
 app.use(router)
 import './styles/element/index.scss';
+import './styles/theme.scss';
 
 app.mount('#app')
 app.use(VueMarkdownEditor);

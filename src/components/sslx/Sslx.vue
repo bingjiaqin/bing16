@@ -151,7 +151,7 @@ const loadGitalk = () => {
       </el-input>
       <div class="year-tabs-row">
         <div class="year-tabs">
-          <span
+          <button
             v-for="year in yearTabs"
             :key="year"
             class="year-tab"
@@ -159,15 +159,15 @@ const loadGitalk = () => {
             @click="selectYear(year)"
           >
             {{ year }}
-          </span>
+          </button>
         </div>
-        <a href="sslx/History.html" target="_blank" rel="noopener noreferrer" class="more-link">more</a>
+        <a href="sslx/History.html" target="_blank" rel="noopener noreferrer" class="more-link">往期</a>
       </div>
       <div class="page-selector">
         <el-pagination
           :small="!!mobile"
           :page-size="1"
-          :pager-count="mobile ? 2 : 11"
+          :pager-count="mobile ? 5 : 11"
           :current-page="currPage"
           layout="prev, pager, next"
           :total="filteredData.length"
@@ -193,7 +193,7 @@ const loadGitalk = () => {
             decoding="async"
             :src="imageUrl(item.pic)"
             :title="item.title"
-            style="padding-left: 2em; width: 300px"
+            style="width: min(300px, 100%); border-radius: var(--radius-card)"
             fit="contain"
           />
         </div>
@@ -210,7 +210,7 @@ const loadGitalk = () => {
         :small="!!mobile"
         class="pagination-bottom"
         :page-size="1"
-        :pager-count="mobile ? 2 : 11"
+        :pager-count="mobile ? 5 : 11"
         :current-page="currPage"
         layout="prev, pager, next"
         :total="filteredData.length"
@@ -254,7 +254,7 @@ const loadGitalk = () => {
 
 <style scoped>
 .content {
-  padding: 100px 60px;
+  padding: 104px var(--gutter);
 }
 
 .top-bar {
@@ -282,41 +282,17 @@ const loadGitalk = () => {
 
 .year-tab {
   cursor: pointer;
-  padding: 4px 12px;
-  border-radius: 2px;
+  padding: 0 12px;
+  min-height: var(--control-height);
+  border-radius: var(--radius-control);
+  background: var(--soft);
   font-size: 14px;
-  color: var(--color-text);
-  opacity: 0.6;
-  transition: all 0.2s;
-  -webkit-tap-highlight-color: transparent;
-  -webkit-appearance: none;
-  appearance: none;
+  color: var(--muted);
+  transition: background var(--motion), color var(--motion);
   border: none;
-  user-select: none;
-  transform: translateZ(0);
-  backface-visibility: hidden;
-  will-change: background;
 }
-
-
-.year-tab:hover {
-  opacity: 0.85;
-}
-
-.year-tab.active {
-  background: var(--color-primary);
-  color: #fff;
-  opacity: 1;
-}
-
-.year-tab:focus {
-  outline: none;
-}
-
-.year-tab:focus-visible {
-  outline: none;
-}
-
+.year-tab:hover { background: var(--tint); color: var(--accent); }
+.year-tab.active { background: var(--action); color: white; }
 .title {
   margin-top: 20px;
   margin-bottom: 20px;
@@ -328,11 +304,14 @@ const loadGitalk = () => {
 }
 
 .box-card {
-  margin-top: 10px;
-  margin-bottom: 10px;
+  margin: 16px 0;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
 }
 
 .time-box {
+  font-size: 13px;
+  color: var(--muted);
   width: 100%;
   text-align: right;
   margin-top: 10px;
@@ -353,7 +332,8 @@ const loadGitalk = () => {
 }
 
 .more-link {
-  color: var(--color-primary);
+  flex: none;
+  color: var(--accent);
   font-size: 14px;
   text-decoration: none;
 }
@@ -363,8 +343,10 @@ const loadGitalk = () => {
 }
 
 .el-card {
-  border: 0;
-  border-radius: 1px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
 }
 
 .suffix-icons {
@@ -375,19 +357,36 @@ const loadGitalk = () => {
 
 .search-icon {
   cursor: pointer;
-  color: #999;
+  color: var(--muted);
 }
 
 .clear-icon {
   cursor: pointer;
-  color: #999;
+  color: var(--muted);
 }
 
 .clear-icon:hover {
-  color: #666;
+  color: var(--accent);
 }
 
 :deep(.el-input__wrapper) {
-  height: 23px;
+  min-height: var(--control-height);
+}
+@media (max-width: 640px) {
+  .page-selector, .pagination-box {
+    justify-content: flex-start;
+    overflow-x: auto;
+  }
+  :deep(.el-pagination) {
+    --el-pagination-button-width: 28px;
+    --el-pagination-button-height: 44px;
+    --el-pagination-button-bg-color: transparent;
+  }
+  :deep(.el-pagination button), :deep(.el-pager li) {
+    min-height: 44px;
+    min-width: 24px;
+    padding: 0 4px;
+  }
+  :deep(.el-card__body) { padding: 16px; }
 }
 </style>

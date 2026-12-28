@@ -1,40 +1,23 @@
-// Gitalk comment box styles
-.gt-container {
-  .gt-btn {
-    background-color: #EA5857;
-    border: 1px solid rgba(0,0,0,0.1);
+#gitalk-container.gt-container {
+  color: var(--color-text);
+  font: 15px/1.75 var(--font-cn);
+  a, .gt-header-controls-tip, .gt-comment-username { color: var(--accent); }
+  .gt-svg svg { fill: var(--accent); }
+  .gt-ico-github svg { fill: currentColor; }
+  .gt-link { border-color: var(--accent); }
+  .gt-header-textarea, .gt-comment-content, .gt-header-preview, .gt-popup {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    color: var(--color-text);
   }
-
-  .gt-btn-preview {
-    background-color: #fff;
-    color: #EA5857;
-  }
-
-  .gt-btn-preview:hover{
-    border-color: #EA5857;
-  }
-
-  .gt-svg svg {
-    fill: #EA5857;
-  }
-
-  .gt-ico-github svg {
-    fill: #000;
-  }
-
-  .gt-header-controls-tip {
-    color: #EA5857;
-  }
-
-  .gt-link {
-    border-bottom: 1px dotted #EA5857;
-  }
-
-  a {
-    color: #EA5857;
-  }
-
-  a:hover {
-    color: #EA5857;
-  }
+  .gt-header-textarea { font: 16px/1.75 var(--font-cn); }
+  .gt-comment-content:hover { box-shadow: var(--shadow-card); }
+  .gt-comment-body, .gt-header-preview.markdown-body { color: var(--color-text) !important; }
+  .gt-comment-date, .gt-comment-text, .gt-header-textarea::placeholder { color: var(--muted); }
+  .gt-btn.gt-btn-public { color: white; }
+  .gt-comment-body pre, .gt-comment-body code { background: var(--soft); color: var(--color-text); }
+  .gt-comment-body img { max-width: 100%; border-radius: var(--radius-control); }
+  .gt-avatar, .gt-avatar img { border-radius: 50%; }
+  .gt-meta { border-color: var(--line); }
 }

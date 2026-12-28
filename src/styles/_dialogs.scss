@@ -1,0 +1,46 @@
+// Teleported overlays inherit the same theme from :root as the rest of the site.
+:is(.site-popup, .el-message, .el-popover.el-popper) {
+  color: var(--color-text);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-panel);
+  max-width: calc(100vw - 32px);
+}
+.site-popup {
+  --el-dialog-padding-primary: 24px;
+  --el-messagebox-padding-primary: 24px;
+  --el-notification-padding: 20px;
+  --el-messagebox-width: 360px;
+  --el-dialog-border-radius: var(--radius-panel);
+  --el-notification-border-radius: var(--radius-panel);
+  :is(.el-dialog__title,.el-message-box__title,.el-notification__title) {
+    color: var(--color-heading);
+    font: 600 19px/1.5 var(--font-cn);
+  }
+  :is(.el-dialog__body,.el-message-box__content,.el-notification__content) {
+    color: var(--color-text);
+    font: 16px/1.75 var(--font-cn);
+    overflow-wrap: anywhere;
+  }
+  :is(.el-dialog__footer,.el-message-box__btns) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    padding-top: 24px;
+    .el-button { margin: 0; }
+  }
+  .el-dialog__headerbtn, .el-message-box__headerbtn { width: 44px; height: 44px; }
+  .reward-action {
+    display: block;
+    margin-left: auto;
+    color: var(--accent);
+    font-size: 14px;
+    background: none;
+    border: none;
+    min-height: var(--control-height);
+    cursor: pointer;
+  }
+}
+.el-overlay { background-color: rgba(13, 20, 31, .48); }

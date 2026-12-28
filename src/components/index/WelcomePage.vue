@@ -41,7 +41,7 @@ function findMe() {
     title: '呀哈哈~',
     message: h('div', null, [
       h('div', { style: 'color: var(--reward-color, teal)' }, "获得呀哈哈给予的小小果实。"),
-      h('div', { style: 'text-align: right; font-size: 10px', onClick: showInfo }, "打开袋子 +")
+      h('button', { class: 'reward-action', onClick: showInfo }, "打开袋子 +")
     ]),
     offset: 100,
   })
@@ -63,7 +63,7 @@ function findMe() {
           <span>个人的随感</span>。
         </p>
         <p>如果你从别的地方找到这里，
-          <span @click="findMe">欢迎联系我</span>。
+          <span role="button" tabindex="0" @keydown.enter="findMe" @keydown.space.prevent="findMe" @click="findMe">欢迎联系我</span>。
         </p>
         <p style="padding-top: 10px"><small>建议使用ipv6网络环境访问</small></p>
       </div>
@@ -111,6 +111,7 @@ function findMe() {
 </template>
 
 <style scoped>
+span[role="button"] { color: var(--accent); cursor: pointer; }
 h1 {
   margin-bottom: 18px;
 }
@@ -156,11 +157,23 @@ h1 {
 
   &.mobile {
     top: 70px;
-    padding: 90px 60px;
+    padding: 90px var(--gutter);
   }
   &.notMobile {
     top: 150px;
-    padding: 90px 60px 0 60px;
+    padding: 90px var(--gutter) 0 var(--gutter);
   }
+}
+.pic { border-radius: var(--radius-card); }
+@media (max-width: 991px) {
+  .welcome1.mobile, .welcome1.notMobile {
+    top: 0;
+    padding: 108px 36px 64px var(--gutter);
+    align-content: center;
+    row-gap: 24px;
+  }
+  .welcome1 .main-col { top: auto; transform: none; min-height: 0; }
+  .welcome1 .main-text { line-height: 1.9; }
+  .welcome1 .pic { max-height: 100%; }
 }
 </style>

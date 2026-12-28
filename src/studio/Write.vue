@@ -1,6 +1,6 @@
 <script setup>
 import { ElMessageBox } from 'element-plus'
-import { ArrowLeftBold, Picture } from '@element-plus/icons-vue'
+import { ArrowLeftBold, Picture, List, Link, View, EditPen } from '@element-plus/icons-vue'
 import { computed, ref, watch, onMounted, onUnmounted, nextTick } from 'vue'
 import { onBeforeRouteLeave, useRoute } from 'vue-router'
 import { names, api, explain } from './studio'
@@ -244,10 +244,10 @@ onUnmounted(()=>{
       <router-link v-else class="back" to="/drafts"><ArrowLeftBold aria-hidden="true"/>草稿箱</router-link>
       <div class="status">
         <router-link v-if="d" :to="'/'+d.section">{{ names[d.section] }}</router-link>
-        <small role="status">{{ progress || deployed || note }}</small>
+        <small role="status" :class="{synced: !dirty && !progress && d?.status !== 'failed', warning: remote || error}">{{ progress || deployed || note }}</small>
       </div>
       <template v-if="d && !locked">
-        <button @click="panel=!panel">{{ panel?'收起':'设置' }}</button>
+        <button :aria-expanded="panel" @click="panel=!panel">{{ panel?'收起':'设置' }}</button>
         <button :disabled="!!remote" @click="save">保存</button>
         <button class="primary" :disabled="!!progress || !!remote || leaving"
                 @click="publishDialog=true">发布</button>
@@ -280,13 +280,15 @@ onUnmounted(()=>{
     <template v-if="d">
       <input v-model="d.title" class="title" placeholder="写下标题" :disabled="locked">
       <nav v-if="!locked" aria-label="Markdown 工具栏">
-        <button class="toggle" @click="preview=!preview">{{ preview?'编辑':'预览' }}</button>
-        <button @click="insert('## ','','小标题')">标题</button>
-        <button aria-label="加粗" @click="insert('**','**','粗体')"><b>B</b></button>
-        <button @click="insert('> ')">引用</button>
-        <button @click="insert('- ')">列表</button>
-        <button @click="insert('[','](https://)','链接')">链接</button>
-        <button class="image-button" aria-label="上传图片" @click="$refs.file.click()" :disabled="!!progress">
+        <button class="toggle" :aria-label="preview?'编辑':'预览'" :title="preview?'编辑':'预览'" @click="preview=!preview">
+          <EditPen v-if="preview"/><View v-else/>
+        </button>
+        <button title="标题" aria-label="标题" @click="insert('## ','','小标题')"><b>H</b></button>
+        <button title="加粗" aria-label="加粗" @click="insert('**','**','粗体')"><b>B</b></button>
+        <button title="引用" aria-label="引用" @click="insert('> ')"><b class="quote">“</b></button>
+        <button title="列表" aria-label="列表" @click="insert('- ')"><List/></button>
+        <button title="链接" aria-label="链接" @click="insert('[','](https://)','链接')"><Link/></button>
+        <button class="image-button" title="上传图片" aria-label="上传图片" @click="$refs.file.click()" :disabled="!!progress">
           <Picture aria-hidden="true"/><span>图片</span>
         </button>
         <input ref="file" type="file" hidden multiple accept="image/png,image/gif,image/webp,image/jpeg" @change="upload($event.target.files); $event.target.value=''">
@@ -298,7 +300,7 @@ onUnmounted(()=>{
           <v-md-editor :model-value="d.content" mode="preview"/>
         </div>
         <aside v-if="panel && !locked">
-          <button @click="panel=false">完成</button>
+          <div class="panel-head"><h3>文章设置</h3><button @click="panel=false">完成</button></div>
           <label>摘要<textarea rows="3" v-model="d.description"/></label>
           <label>文章标识<input v-model="d.slug" :disabled="!!d.source" placeholder="英文、数字、短横线、下划线"></label>
           <label>日期<input type="date" v-model="d.date"></label>
@@ -323,57 +325,5 @@ onUnmounted(()=>{
 </template>
 <style scoped>
 @import './paper.css';
-.publish-note{overflow-wrap:anywhere}
-.workspace{display:flex;flex-direction:column;padding:0 clamp(12px,3vw,60px);gap:10px}
-header,nav,figure{display:flex;align-items:center;gap:10px}
-header{padding:14px 0;border-bottom:1px solid #8883;flex-wrap:wrap}
-.back,.status,.image-button{display:flex;align-items:center;gap:6px}
-.back{min-height:44px;padding:0 10px 0 6px;border-radius:8px;white-space:nowrap}
-.back svg{width:16px;height:16px;pointer-events:none}
-.status{margin-right:auto;gap:14px;overflow-wrap:anywhere}
-.image-button svg{width:19px;height:19px}
-header button,nav button{flex:none}
-.back:active,nav button:active{background:#ea585721}
-.hint{font-size:12px}
-nav{overflow-x:auto;flex-shrink:0;white-space:nowrap}
-small,footer{font-size:13px;opacity:.8}
-footer{padding-bottom:14px;overflow-wrap:anywhere}
-.title{font-size:clamp(24px,3vw,36px);border:0;font-weight:600;width:100%}
-section{display:flex;flex:1;min-height:260px;border-block:1px solid #8883}
-section>textarea,.render{width:50%;overflow:auto}
-section>textarea{resize:none;border:0;border-right:1px solid #8883;font:16px/1.9 monospace;padding:24px 20px}
-aside{width:320px;max-width:100%;padding:18px;overflow:auto}
-label,h3{display:block;margin:16px 0 6px}
-label>*{display:block;width:100%;margin-top:5px}
-img{width:62px;height:62px;object-fit:cover;border-radius:6px}
-figure{margin:8px 0}
-details,p[role]{padding:10px;background:#ffb13b22}
-pre{max-height:20vh;overflow:auto;white-space:pre-wrap}
-.toggle{display:none}
-@media(max-width:1000px){
-aside{position:fixed;inset:0 0 0 auto;background:var(--color-background,#fff);box-shadow:0 0 40px #0002;z-index:2}
-}
-@media(max-width:750px){
-.toggle{display:block}
-.workspace{gap:6px}
-header{gap:0 6px;font-size:15px;padding:6px 0 0}
-.back{margin-right:auto;margin-left:-4px}
-.status{order:9;width:100%;font-size:13px;gap:10px}
-.status a{display:flex;align-items:center;min-height:40px;flex:none;color:var(--el-color-primary)}
-.status small{border-left:1px solid #8885;padding-left:10px;line-height:1.4}
-header button{min-height:44px;padding:0 clamp(8px,2.6vw,14px);border:none;background:transparent}
-header .primary{background:#c04540;border-radius:9px}
-.title{padding:8px 2px}
-nav{display:grid;grid-template-columns:repeat(7,minmax(40px,1fr));gap:0;background:var(--color-background-mute);border-radius:10px}
-nav button{padding:0;min-height:44px;font-size:14px;border:none;background:transparent}
-nav b{font:bold 18px Georgia,serif}
-.toggle{color:var(--el-color-primary);font-weight:600}
-.image-button{justify-content:center}
-.image-button span{display:none}
-.hint{padding:2px 0;line-height:1.5}
-aside button{min-height:44px}
-section>textarea,.render{width:100%;padding:10px 0;border:0}
-.render,.preview>textarea{display:none}
-.preview .render{display:block}
-}
+@import './workspace.css';
 </style>

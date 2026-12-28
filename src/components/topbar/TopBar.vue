@@ -32,14 +32,14 @@
             关于我
           </router-link>
         </div>
-        <el-button class="menu_button" v-if="props.backTo === ''"  @click="openDropMenu=!openDropMenu">
+        <el-button aria-label="栏目菜单" :aria-expanded="openDropMenu" class="menu_button" v-if="props.backTo === ''"  @click="openDropMenu=!openDropMenu">
           <el-icon v-show="openDropMenu"><IconClose/></el-icon>
           <el-icon v-show="!openDropMenu"><IconMenu/></el-icon>
         </el-button>
       </div>
     </header>
     <div class="drop_down_menu_box"
-      :class="{'open':openDropMenu}"
+      :class="{'open':openDropMenu}" :inert="!openDropMenu"
     >
       <div class="drop_down_menu_box_inner">
         <div class="main_menu"
@@ -107,16 +107,18 @@ const close = () => {
 <style>
 .header {
   position: absolute;
-  padding: 20px 60px;
+  padding: 16px var(--gutter);
   width: 100%;
-  z-index: 99;
-  height: 75px;
-  z-index: 99;
+  z-index: 1000;
+  height: 76px;
   background: linear-gradient(to top, rgba(var(--color-background-num), 0.5), var(--color-background));
   backdrop-filter: blur(10px) saturate(1.8);
   -webkit-backdrop-filter: blur(10px) saturate(1.8);
 }
 .header a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: inherit;
   transition: color 200ms;
 }
@@ -132,12 +134,15 @@ const close = () => {
 
   .website-name {
     position: relative;
-    margin-left: 15px;
+    font-size: 19px;
+    font-weight: 600;
+    margin-left: 8px;
     margin-right: 15px;
   }
   .logo {
       position: relative;
-      top: -2px;
+      width: 36px;
+    height: 36px;
   }
   .flex-grow {
     flex-grow: 1;
@@ -145,13 +150,13 @@ const close = () => {
   .main_menu {
     color: inherit;
     width: 6em;
-    padding-bottom: 5px;
+    padding-bottom: 0;
     text-align: center;
   }
   .text_menu {
     color: inherit;
     width: 4em;
-    padding-bottom: 5px;
+    padding-bottom: 0;
     text-align: center;
   }
   .text_menu_right {
@@ -167,10 +172,11 @@ const close = () => {
   }
 
   .menu_button {
-    color: var(--el-color-primary);
+    color: var(--accent);
+    width: 44px;
     border: 0;
   }
-  @media (min-width: 992px) {
+  @media (min-width: 993px) {
     .menu_button {
       display: none;
     }
@@ -188,21 +194,21 @@ const close = () => {
 .drop_down_menu_box {
   display: none;
   position: absolute;
-  z-index: 101;
+  z-index: 1001;
   top: 70px;
-  right: 60px;
+  right: var(--gutter);
   width: 10em;
   text-align: left;
   overflow: hidden;
   height: 0;
   transition: height .2s cubic-bezier(0.175, 0.885, 0.32, 1.05);
-  background: rgba(0, 0, 0, 0.5);
+  background: var(--surface);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   padding: 6px 0;
-  border-radius: 16px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-panel);
+  border: 1px solid var(--line);
 
   .drop_down_menu_box_inner {
     padding: 0.5rem;
@@ -218,7 +224,9 @@ const close = () => {
 }
 
 .drop_down_menu_box.open  {
-  height: 12em;
+  height: 252px;
+  max-height: calc(100dvh - 80px);
+  overflow-y: auto;
   padding: 6px 0;
   border-width: 1px;
 }
@@ -234,18 +242,21 @@ const close = () => {
 .drop_down_menu_box_inner .main_menu a {
   display: block;
   padding: 0.3rem 1em;
-  border-radius: 4px;
+  line-height: 44px;
+  padding-block: 0;
+  color: inherit;
+  border-radius: var(--radius-control);
   transition: background 200ms ease, transform 150ms ease;
   transform: translateX(0);
 }
 
 .drop_down_menu_box_inner .main_menu:hover {
-  background: rgba(234, 88, 87, 0.45);
+  background: var(--tint);
   transform: translateX(2px);
 }
 
 .drop_down_menu_box_inner .main_menu:hover a {
-  color: #fff;
+  color: var(--accent);
 }
 
 @media (max-width: 992px) {

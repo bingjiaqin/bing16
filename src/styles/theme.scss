@@ -1,0 +1,84 @@
+@use 'typography';
+@use 'controls';
+@use 'dialogs';
+@use 'markdown';
+@use 'gitalk';
+
+:root {
+  color-scheme: light dark;
+  --color-text: #34495e;
+  --color-heading: #243548;
+  --muted: #637082;
+  --surface: #fff;
+  --soft: #f6f7f9;
+  --line: #e4e8ed;
+  --stroke: #cbd2db;
+  --accent: #c23d40;
+  --accent-hover: #a72f33;
+  --tint: #fff0ee;
+  --danger: #b72438;
+  --success: #26755c;
+  --action: #c53f42;
+  --action-hover: #ac3034;
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-panel: 16px;
+  --shadow-card: 0 3px 14px #2633440a;
+  --shadow-panel: 0 12px 40px #2633441f;
+  --gutter: clamp(16px, 4.5vw, 60px);
+  --control-height: 40px;
+  --motion: 180ms ease;
+  --font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --el-font-family: var(--font-cn);
+  --el-text-color-primary: var(--color-heading);
+  --el-text-color-regular: var(--color-text);
+  --el-text-color-secondary: var(--muted);
+  --el-text-color-placeholder: var(--muted);
+  --el-border-color: var(--stroke);
+  --el-border-color-light: var(--line);
+  --el-border-color-lighter: var(--line);
+  --el-bg-color: var(--surface);
+  --el-bg-color-overlay: var(--surface);
+  --el-fill-color-blank: var(--surface);
+  --el-fill-color-light: var(--soft);
+  --el-color-primary: var(--accent);
+  --el-color-primary-light-9: var(--tint);
+  --el-border-radius-base: var(--radius-control);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-text: #d6d9df;
+    --color-heading: #f5f5f6;
+    --muted: #abb3be;
+    --surface: #222;
+    --soft: #292b30;
+    --line: #393c42;
+    --stroke: #50545d;
+    --accent: #ff9390;
+    --accent-hover: #ffb6b1;
+    --tint: #45292b;
+    --danger: #ff939f;
+    --success: #74d2ad;
+    --shadow-card: 0 3px 14px #0002;
+    --shadow-panel: 0 12px 40px #0006;
+    --el-color-primary-light-7: #985250;
+    --reward-color: #72d8cb;
+  }
+}
+@media (max-width: 768px), (pointer: coarse) {
+  :root { --control-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion: 0s; }
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 6px;
+  background: var(--tint);
+  color: var(--accent);
+  font-size: 13px;
+  line-height: 1.6;
+}
