@@ -293,8 +293,8 @@ loadTxtFile();
 
     .backtop-btn,
     .directory {
-      width: 44px;
-      height: 44px;
+      width: 36px;
+      height: 36px;
       background: var(--surface);
       border: 1px solid var(--color-border);
       border-radius: 50%;

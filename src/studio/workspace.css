@@ -7,7 +7,7 @@
 }
 .workspace header { padding: 12px 0; flex-wrap: wrap; }
 .back, .status, figure, .panel-head { display: flex; align-items: center; gap: 8px; }
-.back { min-height: 44px; padding-right: 8px; white-space: nowrap; }
+.back { min-height: var(--control-height); padding-right: 8px; white-space: nowrap; }
 .back svg { width: 16px; height: 16px; pointer-events: none; }
 .status { margin-right: auto; gap: 16px; overflow-wrap: anywhere; }
 .status small { display: inline-flex; align-items: center; gap: 6px; }
@@ -45,7 +45,7 @@
   background: transparent;
   border: none;
   padding: 0;
-  min-width: 44px;
+  min-width: 36px;
 }
 .workspace nav button:hover:not(:disabled) { background: var(--surface); color: var(--accent); }
 .workspace nav svg { width: 19px; height: 19px; }
@@ -97,7 +97,7 @@
   .status { order: 9; width: 100%; gap: 12px; }
   .workspace header .status a { font-size: 14px; flex: none; }
   .workspace nav { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0; padding: 0; }
-  .workspace nav button, .workspace nav .image-button { min-width: 0; min-height: 44px; padding: 0; }
+  .workspace nav button, .workspace nav .image-button { min-width: 0; min-height: var(--control-height); padding: 0; }
   .workspace nav .toggle { display: inline-flex; }
   .workspace .image-button span { display: none; }
   .workspace .hint { padding: 4px 0; line-height: 1.5; font-size: 12px; }

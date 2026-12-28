@@ -379,11 +379,11 @@ const loadGitalk = () => {
   }
   :deep(.el-pagination) {
     --el-pagination-button-width: 28px;
-    --el-pagination-button-height: 44px;
+    --el-pagination-button-height: var(--control-height);
     --el-pagination-button-bg-color: transparent;
   }
   :deep(.el-pagination button), :deep(.el-pager li) {
-    min-height: 44px;
+    min-height: var(--control-height);
     min-width: 24px;
     padding: 0 4px;
   }

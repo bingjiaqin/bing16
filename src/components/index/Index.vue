@@ -94,6 +94,7 @@ onUnmounted(() => { if (observer) observer.disconnect(); });
 
 <style scoped>
 main {
+  --home-gutter: 60px;
   overflow: scroll;
   height: 100vh;
   overflow-x: hidden;
@@ -172,6 +173,10 @@ main {
 
 .dot:hover .dot-tip {
   opacity: 1;
+}
+@media (max-width: 991px) {
+  main { --home-gutter: clamp(24px, 6vw, 48px); }
+  main.notMobile { --home-gutter: max(32px, 6vw); }
 }
 @media (max-width: 768px) {
   .page-dots { right: 12px; }

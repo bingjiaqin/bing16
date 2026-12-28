@@ -125,9 +125,19 @@ const close = () => {
 .header a:hover {
   color: var(--el-color-primary);
 }
-.header .el-button {
-  background-color: var(--color-background);
+.header .menu_button.el-button {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: inherit;
+  height: 40px;
+  width: 40px;
+  padding: 0;
+  font-size: 18px;
+  -webkit-tap-highlight-color: transparent;
 }
+.header .menu_button.el-button:hover,
+.header .menu_button.el-button[aria-expanded="true"] { color: var(--accent); }
 .header_box {
   display: flex;
   align-items: center;
@@ -171,11 +181,6 @@ const close = () => {
     border-bottom: 2px solid var(--el-color-primary);
   }
 
-  .menu_button {
-    color: var(--accent);
-    width: 44px;
-    border: 0;
-  }
   @media (min-width: 993px) {
     .menu_button {
       display: none;

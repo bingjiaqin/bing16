@@ -29,13 +29,24 @@
 .card-body .tag { margin-right: 8px; }
 .card-actions {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   flex-wrap: wrap;
   border-top: 1px solid var(--line);
   margin-top: 16px;
   padding-top: 4px;
 }
-.card-actions a { margin-left: -12px; }
+.card-actions a, .card-actions button {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 4px 0;
+  margin: 0;
+  color: var(--accent);
+  font: 400 15px/1.75 var(--font-cn);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.card-actions a:hover, .card-actions button:enabled:hover { color: var(--accent-hover); }
 .card-actions button { margin-left: auto; }
 .author {
   padding: 96px var(--gutter) 0;
@@ -44,7 +55,7 @@
   gap: 12px;
 }
 .author + .masonry { padding-top: 20px; }
-.card-actions .edit-article { position: relative; margin-right: -12px; }
+.card-actions .edit-article { position: relative; }
 .card-actions .edit-article[aria-busy="true"] { opacity: 1; padding-left: 1.6em; }
 .edit-article:disabled { cursor: wait; }
 .edit-article:disabled:not([aria-busy="true"]) { opacity: .5; }

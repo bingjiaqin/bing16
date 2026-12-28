@@ -111,7 +111,7 @@ function findMe() {
 </template>
 
 <style scoped>
-span[role="button"] { color: var(--accent); cursor: pointer; }
+span[role="button"] { color: inherit; cursor: pointer; }
 h1 {
   margin-bottom: 18px;
 }
@@ -168,12 +168,15 @@ h1 {
 @media (max-width: 991px) {
   .welcome1.mobile, .welcome1.notMobile {
     top: 0;
-    padding: 108px 36px 64px var(--gutter);
+    padding: 108px var(--home-gutter) 64px;
     align-content: center;
     row-gap: 24px;
   }
   .welcome1 .main-col { top: auto; transform: none; min-height: 0; }
   .welcome1 .main-text { line-height: 1.9; }
-  .welcome1 .pic { max-height: 100%; }
+  .welcome1 .pic { width: 100%; max-height: 100%; }
+}
+@media (min-width: 768px) and (max-width: 991px) {
+  .welcome1 > .el-col-sm-24 { flex-basis: 83.333333%; max-width: 83.333333%; margin-inline: auto; }
 }
 </style>

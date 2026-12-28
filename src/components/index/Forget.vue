@@ -118,7 +118,7 @@ const setViverOnError = () => {
   width: 100%;
   text-align: center;
 
-  padding: 50px 60px;
+  padding: 50px var(--home-gutter);
 }
 .pic {
   position: relative;
