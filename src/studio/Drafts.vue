@@ -21,7 +21,7 @@ async function remove(d) {
 </script>
 <template>
   <main class="paper"><section>
-    <router-link to="/wyzx">← 乌有之乡</router-link>　<router-link to="/fgly">浮光掠影</router-link>
+    <router-link to="/wyzx">乌有之乡</router-link>　<router-link to="/fgly">浮光掠影</router-link>
     <h1>草稿箱</h1>
     <p v-if="error">{{ error }}　<router-link to="/sslx">去登录</router-link> <button @click="load">刷新</button></p>
     <template v-else-if="rows">
