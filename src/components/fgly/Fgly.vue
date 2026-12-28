@@ -1,6 +1,6 @@
 <script setup>
 import { useStudio } from '@/studio/studio'
-const { admin, start, busy } = useStudio()
+const { admin, start, busy, editing } = useStudio()
 import { useMasonry } from '@/composables/useMasonry';
 import articles from 'virtual:articles';
 
@@ -39,7 +39,10 @@ const { columns } = useMasonry(() => articles.fgly, getColumnCount);
           <div class="card-group">[{{ item.group }}]</div>
           <div v-if="item.type==='md'">
             <router-link :to="{ path: `/article/${item.href}` }" target="_blank">查看</router-link>
-            <button v-if="admin" :disabled="busy" @click="start(null,item.href)">编辑</button>
+            <button v-if="admin" class="edit-article" :disabled="busy"
+                    :aria-busy="editing === item.href" @click="start(null, item.href)">
+              {{ editing === item.href ? '打开中' : '编辑' }}
+            </button>
           </div>
           <div v-else>
             <a :href="item.href" target="_blank" rel="noopener noreferrer">查看</a>

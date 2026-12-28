@@ -63,3 +63,29 @@
 .author button, .card-body button { cursor: pointer; color: var(--el-color-primary); background: transparent; border: none; font: inherit; padding: 6px 12px; }
 .author button { border: 1px solid; border-radius: 6px; }
 .author a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; }
+
+.card-body .edit-article {
+  position: relative;
+  padding-left: 1.6em;
+  min-height: 44px;
+}
+.edit-article:disabled { cursor: wait; }
+.edit-article:disabled:not([aria-busy="true"]) { opacity: .5; }
+.edit-article[aria-busy="true"]::before {
+  content: "";
+  position: absolute;
+  left: .35em;
+  top: 50%;
+  width: .9em;
+  height: .9em;
+  box-sizing: border-box;
+  margin-top: -.45em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: article-spin .75s linear infinite;
+}
+@keyframes article-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .edit-article[aria-busy="true"]::before { animation: none; }
+}

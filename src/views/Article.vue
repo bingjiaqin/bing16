@@ -224,7 +224,7 @@ loadTxtFile();
                 <a style="cursor: pointer">{{ anchor.title }}</a>
               </div>
             </el-popover> -->
-          <el-button v-if="admin && /^\/article\/(wyzx|fgly)\//.test($route.path)" :loading="busy" @click="start(null,$route.path.slice(9))">编辑文章</el-button>
+          <el-button class="article-edit" v-if="admin && /^\/article\/(wyzx|fgly)\//.test($route.path)" :loading="busy" @click="start(null,$route.path.slice(9))">编辑文章</el-button>
           <v-md-editor :model-value="markdown" mode="preview" ref="previewRef"></v-md-editor>
           <el-divider />
           <div id="gitalk-container"></div>
@@ -263,7 +263,16 @@ loadTxtFile();
     margin: auto;
     padding: 0 2rem;
     
+    --article-inset: 2.5rem;
+    @media (max-width: 959px) { --article-inset: 2rem; }
+    @media (max-width: 419px) { --article-inset: 1.5rem; }
+
+    .article-edit {
+      margin-inline-start: var(--article-inset);
+    }
+
     :deep(.vuepress-markdown-body) {
+      padding-inline: var(--article-inset);
       background-color: var(--color-background);
       color: var(--color-text);
     }

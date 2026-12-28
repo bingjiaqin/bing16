@@ -16,6 +16,7 @@ export const explain = e => e.response?.data?.message || e.message || '网络异
 
 export function useStudio(check = true) {
   const admin = ref(false), busy = ref(false)
+  const editing = ref(null)
   const router = useRouter()
   onMounted(async () => {
     if (!check || !localStorage.getItem('GT_ACCESS_TOKEN')) return
@@ -25,13 +26,17 @@ export function useStudio(check = true) {
   async function start(section, href) {
     if (busy.value) return
     busy.value = true
+    editing.value = href || null
     try {
       const date = new Date().toLocaleDateString('sv-SE')
       const { data } = href ? await api.post('articles/' + href + '/edit')
         : await api.post('drafts', { section, date, group: '随感', tags: [] })
       await router.push('/write/' + data.id)
     } catch (e) { ElMessage.error(explain(e)) }
-    finally { busy.value = false }
+    finally {
+      editing.value = null
+      busy.value = false
+    }
   }
-  return { admin, start, busy }
+  return { admin, start, busy, editing }
 }
