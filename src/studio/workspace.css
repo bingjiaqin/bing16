@@ -89,7 +89,7 @@
 @media (max-width: 1050px) {
   .workspace aside { position: fixed; inset: 0 0 0 auto; box-shadow: var(--shadow-panel); z-index: 2; }
 }
-@media (max-width: 750px) {
+@media (max-width: 767px) {
   .workspace { gap: 4px; padding-inline: var(--content-gutter); }
   .workspace header { margin-inline: calc(12px - var(--content-gutter)); gap: 0 6px; padding: 8px 0 0; }
   .workspace header button { padding-inline: clamp(8px, 2.6vw, 14px); }

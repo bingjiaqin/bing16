@@ -179,8 +179,7 @@ main {
   main.notMobile { --home-gutter: max(32px, 6vw); }
 }
 @media (max-width: 767px) {
-  main { --home-gutter: var(--content-gutter); }
-  main.notMobile { --home-gutter: max(32px, var(--content-gutter)); }
+  main, main.notMobile { --home-gutter: var(--content-gutter); }
 }
 @media (max-width: 768px) {
   .page-dots { right: 12px; }

@@ -101,6 +101,7 @@ article small { flex-wrap: wrap; font-size: 13px; margin-top: 8px; gap: 4px 12px
   header { padding: 10px 0; }
   nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   nav select { grid-column: 1 / -1; width: 100%; }
+  nav button { padding-inline: 4px; min-width: 0; }
   article { padding-inline: 16px 4px; gap: 4px; }
   article small { gap: 6px; }
 }

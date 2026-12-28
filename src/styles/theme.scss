@@ -70,7 +70,7 @@
   :root { --control-height: 36px; }
 }
 @media (max-width: 767px) {
-  :root { --content-gutter: calc(var(--gutter) + 10px); }
+  :root { --content-gutter: 60px; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { --motion: 0s; }
