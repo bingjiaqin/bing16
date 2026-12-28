@@ -2,6 +2,8 @@ import { createRouter, createWebHashHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 
 const routes = [
+    { path: '/drafts', component: () => import('@/studio/Drafts.vue') },
+    { path: '/write/:id([0-9a-f]+)', component: () => import('@/studio/Write.vue') },
     {
       path: '/',
       name: 'home',

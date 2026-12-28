@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+import { useStudio } from '@/studio/studio'
+const { admin, start, busy } = useStudio()
 import { splitArticle } from '@/utils/frontMatter.mjs';
 import { gitalkOptions } from '@/config/site';
 import { ref, onMounted, nextTick, onUnmounted } from 'vue';
@@ -222,6 +224,7 @@ loadTxtFile();
                 <a style="cursor: pointer">{{ anchor.title }}</a>
               </div>
             </el-popover> -->
+          <el-button v-if="admin && /^\/article\/(wyzx|fgly)\//.test($route.path)" :loading="busy" @click="start(null,$route.path.slice(9))">编辑文章</el-button>
           <v-md-editor :model-value="markdown" mode="preview" ref="previewRef"></v-md-editor>
           <el-divider />
           <div id="gitalk-container"></div>

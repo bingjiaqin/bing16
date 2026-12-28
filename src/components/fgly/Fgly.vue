@@ -1,4 +1,6 @@
 <script setup>
+import { useStudio } from '@/studio/studio'
+const { admin, start, busy } = useStudio()
 import { useMasonry } from '@/composables/useMasonry';
 import articles from 'virtual:articles';
 
@@ -14,6 +16,10 @@ const { columns } = useMasonry(() => articles.fgly, getColumnCount);
 </script>
 
 <template>
+  <nav v-if="admin" class="author">
+    <button :disabled="busy" @click="start('fgly')">＋ 写文章</button>
+    <router-link to="/drafts">草稿箱</router-link>
+  </nav>
   <div class="masonry">
     <div
         v-for="(col, colIndex) in columns"
@@ -33,6 +39,7 @@ const { columns } = useMasonry(() => articles.fgly, getColumnCount);
           <div class="card-group">[{{ item.group }}]</div>
           <div v-if="item.type==='md'">
             <router-link :to="{ path: `/article/${item.href}` }" target="_blank">查看</router-link>
+            <button v-if="admin" :disabled="busy" @click="start(null,item.href)">编辑</button>
           </div>
           <div v-else>
             <a :href="item.href" target="_blank" rel="noopener noreferrer">查看</a>
