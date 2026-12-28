@@ -265,7 +265,7 @@ loadTxtFile();
     
     --article-inset: 2.5rem;
     @media (max-width: 959px) { --article-inset: 2rem; }
-    @media (max-width: 419px) { --article-inset: var(--gutter); }
+    @media (max-width: 767px) { --article-inset: var(--content-gutter); }
 
     .article-edit {
       margin-inline-start: var(--article-inset);

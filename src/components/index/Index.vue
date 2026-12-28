@@ -178,6 +178,10 @@ main {
   main { --home-gutter: clamp(24px, 6vw, 48px); }
   main.notMobile { --home-gutter: max(32px, 6vw); }
 }
+@media (max-width: 767px) {
+  main { --home-gutter: var(--content-gutter); }
+  main.notMobile { --home-gutter: max(32px, var(--content-gutter)); }
+}
 @media (max-width: 768px) {
   .page-dots { right: 12px; }
   .dot { width: 8px; height: 8px; }

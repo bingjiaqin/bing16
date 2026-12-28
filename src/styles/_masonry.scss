@@ -3,7 +3,7 @@
   gap: clamp(16px, 2vw, 28px);
 }
 .masonry {
-  padding: 104px var(--gutter) 40px;
+  padding: 104px var(--content-gutter) 40px;
   align-items: flex-start;
 }
 .masonry-col { flex: 1; min-width: 0; flex-direction: column; }
@@ -49,7 +49,7 @@
 .card-actions a:hover, .card-actions button:enabled:hover { color: var(--accent-hover); }
 .card-actions button { margin-left: auto; }
 .author {
-  padding: 96px var(--gutter) 0;
+  padding: 96px var(--content-gutter) 0;
   display: flex;
   align-items: center;
   gap: 12px;

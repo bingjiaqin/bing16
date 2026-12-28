@@ -254,7 +254,7 @@ const loadGitalk = () => {
 
 <style scoped>
 .content {
-  padding: 104px var(--gutter);
+  padding: 104px var(--content-gutter);
 }
 
 .top-bar {

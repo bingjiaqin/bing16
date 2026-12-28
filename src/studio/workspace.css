@@ -90,8 +90,8 @@
   .workspace aside { position: fixed; inset: 0 0 0 auto; box-shadow: var(--shadow-panel); z-index: 2; }
 }
 @media (max-width: 750px) {
-  .workspace { gap: 4px; padding-inline: 12px; }
-  .workspace header { gap: 0 6px; padding: 8px 0 0; }
+  .workspace { gap: 4px; padding-inline: var(--content-gutter); }
+  .workspace header { margin-inline: calc(12px - var(--content-gutter)); gap: 0 6px; padding: 8px 0 0; }
   .workspace header button { padding-inline: clamp(8px, 2.6vw, 14px); }
   .back { margin-right: auto; }
   .status { order: 9; width: 100%; gap: 12px; }
@@ -101,8 +101,8 @@
   .workspace nav .toggle { display: inline-flex; }
   .workspace .image-button span { display: none; }
   .workspace .hint { padding: 4px 0; line-height: 1.5; font-size: 12px; }
-  .workspace section > textarea { padding: 12px 4px; border: 0; }
-  .workspace .render :deep(.vuepress-markdown-body:not(.custom)) { padding: 12px 4px; }
+  .workspace section > textarea { padding: 12px 0; border: 0; }
+  .workspace .render :deep(.vuepress-markdown-body:not(.custom)) { padding: 12px 0; }
   .workspace .render, .workspace .preview > textarea { display: none; }
   .workspace .preview .render { display: block; }
 }

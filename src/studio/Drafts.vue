@@ -74,8 +74,8 @@ async function remove() {
 </template>
 <style scoped>
 @import './paper.css';
-section { max-width: 864px; margin: auto; padding: 0 var(--gutter) 48px; }
-header { padding: 16px 0; }
+section { max-width: 864px; margin: auto; padding: 0 var(--content-gutter) 48px; }
+header { padding: 16px 0; margin-inline: calc(var(--gutter) - var(--content-gutter)); }
 h1 { margin: 32px 0 20px; }
 small { color: var(--muted); font-size: 14px; }
 nav, article, article small { display: flex; align-items: center; gap: 12px; }

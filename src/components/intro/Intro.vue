@@ -38,7 +38,7 @@
 
 <style scoped>
 .content {
-  padding: 104px var(--gutter) 48px;
+  padding: 104px var(--content-gutter) 48px;
   max-width: 880px;
   margin: auto;
   line-height: 1.9;

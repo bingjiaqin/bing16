@@ -26,6 +26,7 @@
   --shadow-card: 0 3px 14px #2633440a;
   --shadow-panel: 0 12px 40px #2633441f;
   --gutter: clamp(16px, 4.5vw, 60px);
+  --content-gutter: var(--gutter);
   --control-height: 32px;
   --motion: 180ms ease;
   --font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
@@ -67,6 +68,9 @@
 }
 @media (max-width: 768px), (pointer: coarse) {
   :root { --control-height: 36px; }
+}
+@media (max-width: 767px) {
+  :root { --content-gutter: calc(var(--gutter) + 10px); }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { --motion: 0s; }

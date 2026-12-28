@@ -12,7 +12,7 @@ import { site } from '@/config/site';
 <style scoped>
 .footer {
   width: 100%;
-  padding: 32px var(--gutter) 20px;
+  padding: 32px var(--content-gutter) 20px;
   text-align: right;
   z-index: 99;
   font-size: 13px;
