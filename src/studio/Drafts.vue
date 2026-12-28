@@ -47,7 +47,7 @@ async function remove() {
     </template>
     <p v-else>正在读取草稿…</p>
   </section>
-    <el-dialog :model-value="!!selected" title="删除草稿？" width="min(360px, 90vw)"
+    <el-dialog class="site-popup" :model-value="!!selected" title="删除草稿？" width="min(360px, 90vw)"
                align-center append-to-body :show-close="!deleting"
                :close-on-click-modal="!deleting" :close-on-press-escape="!deleting"
                @close="selected=null">

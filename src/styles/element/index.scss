@@ -60,6 +60,25 @@
 
 
 
+// These overlays are mounted on body, outside the page component.
+@media (prefers-color-scheme: dark) {
+  .site-popup {
+    --el-bg-color: var(--color-background-soft);
+    --el-bg-color-overlay: var(--color-background-soft);
+    --el-fill-color-blank: var(--color-background-mute);
+    --el-text-color-primary: var(--color-heading);
+    --el-text-color-regular: var(--color-text);
+    --el-text-color-secondary: #b8b8b8;
+    --el-text-color-placeholder: #b8b8b8;
+    --el-border-color: var(--color-border-hover);
+    --el-border-color-light: var(--color-border);
+    --el-border-color-lighter: var(--color-border);
+    --el-color-primary-light-9: #482b2b;
+    --el-color-primary-light-7: #985250;
+    --reward-color: #72d8cb;
+  }
+}
+
 .el-image-viewer__mask {
   background: #000000 !important;
   opacity: 1 !important;

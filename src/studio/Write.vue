@@ -1,4 +1,5 @@
 <script setup>
+import { ElMessageBox } from 'element-plus'
 import { ArrowLeftBold, Picture } from '@element-plus/icons-vue'
 import { computed, ref, watch, onMounted, onUnmounted, nextTick } from 'vue'
 import { onBeforeRouteLeave, useRoute } from 'vue-router'
@@ -8,6 +9,8 @@ import { onImageError } from '@/config/site'
 
 const id = useRoute().params.id, path = 'drafts/' + id
 const d = ref(), error = ref(''), note = ref('正在读取…'), remote = ref()
+const publishDialog = ref(false)
+const publishing = ref(false)
 const leaving = ref(false), dirty = ref(false), locked = ref(false), localWarning = ref('')
 const editor = ref(), panel = ref(false), preview = ref(false), images = ref([])
 const progress = ref(''), retries = ref([]), deployed = ref('')
@@ -81,19 +84,35 @@ async function copy() {
     location.reload()
   } catch(e) { error.value = explain(e); locked.value = false }
 }
+async function ask(message, action) {
+  try {
+    await ElMessageBox.confirm(message, action + '？', {
+      customClass: 'site-popup',
+      confirmButtonText: action,
+      cancelButtonText: '取消',
+      closeOnHashChange: false,
+      autofocus: false
+    })
+    return true
+  } catch { return false }
+}
 async function reload() {
-  if (!confirm('放弃本机修改，重新读取服务器版本？')) return
+  if (!await ask('本机未同步的修改将被放弃。', '使用服务器版本')) return
   clearTimers()
   dirty.value = false
   await local('delete')
   location.reload()
 }
 async function publish() {
-  if (locked.value || progress.value || remote.value || !confirm('将「'+d.value.title+'」公开发布到'+names[d.value.section]+'？')) return
+  if (!publishDialog.value || publishing.value || locked.value || progress.value || remote.value) return
+  publishing.value = true
   locked.value = true
   error.value = ''
   try {
-    if (!await save()) return
+    if (!await save()) {
+      error.value = remote.value ? '草稿有冲突，请先核对版本' : '草稿未同步，本次没有发布，请重试'
+      return
+    }
     note.value = '正在提交…'
     const {data} = await api.post(path+'/publish',{version:d.value.version})
     d.value.status = 'published'
@@ -104,7 +123,11 @@ async function publish() {
   } catch(e) {
     error.value = explain(e)
     note.value = '发布未确认，请检查后重试'
-  } finally { locked.value = d.value.status==='published' }
+  } finally {
+    publishDialog.value = false
+    publishing.value = false
+    locked.value = d.value.status==='published'
+  }
 }
 async function checkDeployment(data) {
   for (let i=0;i<18 && !stopped;i++) {
@@ -166,15 +189,19 @@ function shortcut(e) {
 }
 function unload(e) {
   if (dirty.value) local('put')
-  if (dirty.value || progress.value) { e.preventDefault(); e.returnValue=true }
+  if (dirty.value || progress.value || publishing.value) { e.preventDefault(); e.returnValue=true }
 }
 onBeforeRouteLeave(async()=>{
-  if (progress.value) return confirm('仍在上传，确定离开？')
-  if (!dirty.value) return
-  if (leaving.value) return false
+  if (publishing.value || leaving.value) return false
+  if (publishDialog.value) {
+    publishDialog.value = false
+    return false
+  }
+  if (!dirty.value && !progress.value) return
   leaving.value = true
   try {
-    if (!await save()) return confirm('修改尚未同步，确定离开？')
+    if (progress.value) return await ask('图片仍在上传，离开后可能无法插入正文。', '离开编辑页')
+    if (!await save()) return await ask('草稿尚未同步，离开后其他设备可能看不到最新修改。', '离开编辑页')
   } finally { leaving.value = false }
 })
 const reconnect = ()=>{ if (dirty.value && !locked.value) save() }
@@ -222,10 +249,24 @@ onUnmounted(()=>{
       <template v-if="d && !locked">
         <button @click="panel=!panel">{{ panel?'收起':'设置' }}</button>
         <button :disabled="!!remote" @click="save">保存</button>
-        <button class="primary" :disabled="!!progress || !!remote" @click="publish">发布</button>
+        <button class="primary" :disabled="!!progress || !!remote || leaving"
+                @click="publishDialog=true">发布</button>
       </template>
       <router-link v-if="d?.commit" :to="'/article/'+d.section+'/'+d.slug">查看文章 ↗</router-link>
     </header>
+    <el-dialog v-if="d" v-model="publishDialog" class="site-popup" title="确认发布文章？"
+               width="min(360px, 90vw)" align-center append-to-body
+               :show-close="!publishing" :close-on-click-modal="!publishing"
+               :close-on-press-escape="!publishing">
+      <p class="publish-note">将「{{ d.title || '无标题' }}」公开发布到「{{ names[d.section] }}」。</p>
+      <p v-if="remote" role="alert">草稿版本有冲突，请取消并核对内容。</p>
+      <template #footer>
+        <el-button :disabled="publishing" @click="publishDialog=false">取消</el-button>
+        <el-button type="primary" :loading="publishing" :disabled="!!remote || !!progress" @click="publish">
+          {{ publishing ? (dirty ? '保存中…' : '发布中…') : '确认发布' }}
+        </el-button>
+      </template>
+    </el-dialog>
     <p v-if="error || localWarning" role="alert">{{ error }} {{ localWarning }}
       <router-link to="/sslx" target="_blank">去登录</router-link>
       <button v-if="retries.length" @click="upload(retries.splice(0))">重试上传</button>
@@ -282,6 +323,7 @@ onUnmounted(()=>{
 </template>
 <style scoped>
 @import './paper.css';
+.publish-note{overflow-wrap:anywhere}
 .workspace{display:flex;flex-direction:column;padding:0 clamp(12px,3vw,60px);gap:10px}
 header,nav,figure{display:flex;align-items:center;gap:10px}
 header{padding:14px 0;border-bottom:1px solid #8883;flex-wrap:wrap}

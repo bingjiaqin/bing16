@@ -22,6 +22,7 @@ function warmNext(index) {
 
 function showInfo() {
   ElMessageBox({
+    customClass: 'site-popup',
     title: '特殊物品✨',
     message: h('p', null, [
       h('div', null, '其他联系方式：'),
@@ -36,9 +37,10 @@ function showInfo() {
 
 function findMe() {
   ElNotification({
+    customClass: 'site-popup',
     title: '呀哈哈~',
     message: h('div', null, [
-      h('div', { style: 'color: teal' }, "获得呀哈哈给予的小小果实。"),
+      h('div', { style: 'color: var(--reward-color, teal)' }, "获得呀哈哈给予的小小果实。"),
       h('div', { style: 'text-align: right; font-size: 10px', onClick: showInfo }, "打开袋子 +")
     ]),
     offset: 100,
