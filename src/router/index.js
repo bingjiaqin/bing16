@@ -1,8 +1,11 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 
+// Keep the return destination available even if a chunk request fails.
+import Drafts from '@/studio/Drafts.vue'
+
 const routes = [
-    { path: '/drafts', component: () => import('@/studio/Drafts.vue') },
+    { path: '/drafts', component: Drafts },
     { path: '/write/:id([0-9a-f]+)', component: () => import('@/studio/Write.vue') },
     {
       path: '/',

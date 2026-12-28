@@ -8,7 +8,7 @@ import { onImageError } from '@/config/site'
 
 const id = useRoute().params.id, path = 'drafts/' + id
 const d = ref(), error = ref(''), note = ref('正在读取…'), remote = ref()
-const dirty = ref(false), locked = ref(false), localWarning = ref('')
+const leaving = ref(false), dirty = ref(false), locked = ref(false), localWarning = ref('')
 const editor = ref(), panel = ref(false), preview = ref(false), images = ref([])
 const progress = ref(''), retries = ref([]), deployed = ref('')
 const count = computed(() => d.value.content.replace(/\s/g,'').length)
@@ -170,7 +170,12 @@ function unload(e) {
 }
 onBeforeRouteLeave(async()=>{
   if (progress.value) return confirm('仍在上传，确定离开？')
-  if (dirty.value && !await save()) return confirm('修改尚未同步，确定离开？')
+  if (!dirty.value) return
+  if (leaving.value) return false
+  leaving.value = true
+  try {
+    if (!await save()) return confirm('修改尚未同步，确定离开？')
+  } finally { leaving.value = false }
 })
 const reconnect = ()=>{ if (dirty.value && !locked.value) save() }
 onMounted(async()=>{
@@ -208,7 +213,8 @@ onUnmounted(()=>{
 <template>
   <main class="paper workspace">
     <header>
-      <router-link class="back" to="/drafts"><ArrowLeftBold aria-hidden="true"/>草稿箱</router-link>
+      <span v-if="leaving" class="back" role="status">保存中…</span>
+      <router-link v-else class="back" to="/drafts"><ArrowLeftBold aria-hidden="true"/>草稿箱</router-link>
       <div class="status">
         <router-link v-if="d" :to="'/'+d.section">{{ names[d.section] }}</router-link>
         <small role="status">{{ progress || deployed || note }}</small>
