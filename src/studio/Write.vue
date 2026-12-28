@@ -1,4 +1,5 @@
 <script setup>
+import { ArrowLeftBold, Picture } from '@element-plus/icons-vue'
 import { computed, ref, watch, onMounted, onUnmounted, nextTick } from 'vue'
 import { onBeforeRouteLeave, useRoute } from 'vue-router'
 import { names, api, explain } from './studio'
@@ -207,9 +208,11 @@ onUnmounted(()=>{
 <template>
   <main class="paper workspace">
     <header>
-      <router-link to="/drafts">← 草稿箱</router-link>
-      <router-link v-if="d" :to="'/'+d.section">{{ names[d.section] }}</router-link>
-      <small>{{ deployed || note }}</small>
+      <router-link class="back" to="/drafts"><ArrowLeftBold aria-hidden="true"/>草稿箱</router-link>
+      <div class="status">
+        <router-link v-if="d" :to="'/'+d.section">{{ names[d.section] }}</router-link>
+        <small role="status">{{ progress || deployed || note }}</small>
+      </div>
       <template v-if="d && !locked">
         <button @click="panel=!panel">{{ panel?'收起':'设置' }}</button>
         <button :disabled="!!remote" @click="save">保存</button>
@@ -229,17 +232,19 @@ onUnmounted(()=>{
     </details>
     <template v-if="d">
       <input v-model="d.title" class="title" placeholder="写下标题" :disabled="locked">
-      <nav v-if="!locked">
+      <nav v-if="!locked" aria-label="Markdown 工具栏">
         <button class="toggle" @click="preview=!preview">{{ preview?'编辑':'预览' }}</button>
         <button @click="insert('## ','','小标题')">标题</button>
-        <button @click="insert('**','**','粗体')"><b>B</b></button>
+        <button aria-label="加粗" @click="insert('**','**','粗体')"><b>B</b></button>
         <button @click="insert('> ')">引用</button>
         <button @click="insert('- ')">列表</button>
         <button @click="insert('[','](https://)','链接')">链接</button>
-        <button @click="$refs.file.click()" :disabled="!!progress">{{ progress || '＋ 图片' }}</button>
+        <button class="image-button" aria-label="上传图片" @click="$refs.file.click()" :disabled="!!progress">
+          <Picture aria-hidden="true"/><span>图片</span>
+        </button>
         <input ref="file" type="file" hidden multiple accept="image/png,image/gif,image/webp,image/jpeg" @change="upload($event.target.files); $event.target.value=''">
-        <span>可粘贴或拖入图片 · 图床链接公开，删除草稿不删除图片</span>
       </nav>
+      <small v-if="!locked" class="hint">可粘贴或拖入图片 · 图片公开，删稿后仍保留</small>
       <section :class="{preview:preview || d.status==='published'}">
         <textarea v-model="d.content" ref="editor" :readonly="locked" placeholder="用 Markdown 开始写作…" @paste="paste" @dragover.prevent @drop.prevent="upload($event.dataTransfer.files)"/>
         <div class="render" @error.capture="onImageError({ currentTarget: $event.target })">
@@ -274,9 +279,16 @@ onUnmounted(()=>{
 .workspace{display:flex;flex-direction:column;padding:0 clamp(12px,3vw,60px);gap:10px}
 header,nav,figure{display:flex;align-items:center;gap:10px}
 header{padding:14px 0;border-bottom:1px solid #8883;flex-wrap:wrap}
-small{margin-right:auto}
+.back,.status,.image-button{display:flex;align-items:center;gap:6px}
+.back{min-height:44px;padding:0 10px 0 6px;border-radius:8px;white-space:nowrap}
+.back svg{width:16px;height:16px;pointer-events:none}
+.status{margin-right:auto;gap:14px;overflow-wrap:anywhere}
+.image-button svg{width:19px;height:19px}
+header button,nav button{flex:none}
+.back:active,nav button:active{background:#ea585721}
+.hint{font-size:12px}
 nav{overflow-x:auto;flex-shrink:0;white-space:nowrap}
-span,small,footer{font-size:13px;opacity:.8}
+small,footer{font-size:13px;opacity:.8}
 footer{padding-bottom:14px;overflow-wrap:anywhere}
 .title{font-size:clamp(24px,3vw,36px);border:0;font-weight:600;width:100%}
 section{display:flex;flex:1;min-height:260px;border-block:1px solid #8883}
@@ -295,10 +307,23 @@ aside{position:fixed;inset:0 0 0 auto;background:var(--color-background,#fff);bo
 }
 @media(max-width:750px){
 .toggle{display:block}
-header{gap:6px;font-size:14px}
-small{order:9;width:100%}
-header a:nth-child(2){margin-right:auto}
-button{padding:5px 7px}
+.workspace{gap:6px}
+header{gap:0 6px;font-size:15px;padding:6px 0 0}
+.back{margin-right:auto;margin-left:-4px}
+.status{order:9;width:100%;font-size:13px;gap:10px}
+.status a{display:flex;align-items:center;min-height:40px;flex:none;color:var(--el-color-primary)}
+.status small{border-left:1px solid #8885;padding-left:10px;line-height:1.4}
+header button{min-height:44px;padding:0 clamp(8px,2.6vw,14px);border:none;background:transparent}
+header .primary{background:#c04540;border-radius:9px}
+.title{padding:8px 2px}
+nav{display:grid;grid-template-columns:repeat(7,minmax(40px,1fr));gap:0;background:var(--color-background-mute);border-radius:10px}
+nav button{padding:0;min-height:44px;font-size:14px;border:none;background:transparent}
+nav b{font:bold 18px Georgia,serif}
+.toggle{color:var(--el-color-primary);font-weight:600}
+.image-button{justify-content:center}
+.image-button span{display:none}
+.hint{padding:2px 0;line-height:1.5}
+aside button{min-height:44px}
 section>textarea,.render{width:100%;padding:10px 0;border:0}
 .render,.preview>textarea{display:none}
 .preview .render{display:block}
