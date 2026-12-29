@@ -25,7 +25,8 @@
   --radius-panel: 16px;
   --shadow-card: 0 3px 14px #2633440a;
   --shadow-panel: 0 12px 40px #2633441f;
-  --gutter: clamp(16px, 4.5vw, 60px);
+  --base-gutter: clamp(16px, 4.5vw, 60px);
+  --gutter: var(--base-gutter);
   --content-gutter: var(--gutter);
   --control-height: 32px;
   --motion: 180ms ease;
@@ -70,7 +71,10 @@
   :root { --control-height: 36px; }
 }
 @media (max-width: 767px) {
-  :root { --content-gutter: 60px; }
+  :root {
+    --gutter: calc(var(--base-gutter) + 8px);
+    --content-gutter: 60px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { --motion: 0s; }

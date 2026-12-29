@@ -134,6 +134,8 @@ const close = () => {
   width: 40px;
   padding: 0;
   font-size: 18px;
+  /* Align the painted 0.75em glyph while retaining the 40px touch target. */
+  margin-inline-end: calc(0.375em - 20px);
   -webkit-tap-highlight-color: transparent;
 }
 .header .menu_button.el-button:hover,
