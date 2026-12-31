@@ -1,5 +1,17 @@
 [
   {
+    "title": "林间漫游demo",
+    "pic": "wyzx/forest-walk/cover.webp",
+    "intro": "沿着溪边的小径，走进晨雾中的森林。可用键鼠、触屏自由探索，也可戴上 Apple Vision Pro 沉浸漫游。",
+    "href": "wyzx/forest-walk/",
+    "tags": [
+      "Three.js",
+      "WebXR"
+    ],
+    "type": "",
+    "order": 0
+  },
+  {
     "title": "一个网页制作作业",
     "pic": "https://lsky.remnants.cc:2096/i/2024/02/04/65bf9573a9f31.jpg",
     "intro": "初次学习网页制作的时候的课程作业，部分资源做了些许修改。",
