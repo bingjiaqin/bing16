@@ -1,0 +1,48 @@
+Before the Storm · 风暴将至
+
+Visual assets adapted from Poly Haven (CC0 1.0)
+https://polyhaven.com/license
+https://polyhaven.com/a/lago_disola — Andreas Mischok
+https://polyhaven.com/a/overcast_soil_puresky — Jarod Guest, Sergej Majboroda
+https://polyhaven.com/a/aerial_grass_rock — Rob Tuytel
+https://polyhaven.com/a/mud_forest — eye-candy.xyz
+https://polyhaven.com/a/weathered_planks — Dimitrios Savva, Dario Barresi
+https://polyhaven.com/a/stained_pine — Jenelle van Heerden, Dario Barresi
+https://polyhaven.com/a/pine_tree_01 — Rob Tuytel, Rico Cilliers
+https://polyhaven.com/a/fir_tree_01 — Rob Tuytel, Rico Cilliers
+https://polyhaven.com/a/fern_02 — Rob Tuytel, Rico Cilliers
+https://polyhaven.com/a/grass_medium_02 — Rico Cilliers
+https://polyhaven.com/a/rock_moss_set_01 — Kless Gyzen
+
+Field recordings adapted from Freesound (CC0 1.0)
+https://freesound.org/people/Anya_Media/sounds/523386/
+https://freesound.org/people/sinewave1kHz/sounds/202989/
+https://freesound.org/people/barkenov/sounds/406819/
+https://freesound.org/people/ericnorcross81/sounds/575554/
+https://freesound.org/people/sarson/sounds/195522/
+
+CC0 1.0 Universal https://creativecommons.org/publicdomain/zero/1.0/
+The CC0 dedication applies only to the listed source assets.
+
+Three.js r188 including GLTFLoader, BufferGeometryUtils and RoundedBoxGeometry
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
