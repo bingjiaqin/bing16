@@ -2,7 +2,7 @@
   {
     "title": "夜行 · Lab",
     "pic": "wyzx/night-passage/cover.jpg",
-    "intro": "雨停了，躺在末班接驳车里，看高楼和海桥掠过天幕。AI 协助制作的沉浸式概念实验，仰视都市的构图灵感来自 Anton Tammi 为 The Weeknd 执导的《Open Hearts》。场景原创，未使用 MV 画面或声音。",
+    "intro": "雨停了，躺在末班接驳车里，看高楼和海桥掠过天幕。灵感来自 Anton Tammi 为 The Weeknd 执导的《Open Hearts》。",
     "href": "wyzx/night-passage/",
     "tags": [
       "Three.js",
@@ -24,7 +24,7 @@
     "order": -1
   },
   {
-    "title": "林间漫游demo",
+    "title": "林间漫游 · Demo",
     "pic": "wyzx/forest-walk/cover.webp",
     "intro": "沿着溪边的小径，走进晨雾中的森林。可用键鼠、触屏自由探索，也可戴上 Apple Vision Pro 沉浸漫游。",
     "href": "wyzx/forest-walk/",
