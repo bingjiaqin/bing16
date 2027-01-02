@@ -1,5 +1,17 @@
 [
   {
+    "title": "夜行 · Lab",
+    "pic": "wyzx/night-passage/cover.jpg",
+    "intro": "雨停了，躺在末班接驳车里，看高楼和海桥掠过天幕。AI 协助制作的沉浸式概念实验，仰视都市的构图灵感来自 Anton Tammi 为 The Weeknd 执导的《Open Hearts》。场景原创，未使用 MV 画面或声音。",
+    "href": "wyzx/night-passage/",
+    "tags": [
+      "Three.js",
+      "WebXR"
+    ],
+    "type": "",
+    "order": -2
+  },
+  {
     "title": "风暴将至",
     "pic": "wyzx/before-the-storm/cover.webp",
     "intro": "坐在木屋檐下，看乌云越过山脊，听雨声从湖面一路靠近。四分钟的山谷风暴，可拖动画面环顾，也可戴上 Apple Vision Pro 沉浸观景。",

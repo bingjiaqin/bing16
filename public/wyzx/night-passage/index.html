@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#07131b" />
+    <title>夜行 · Night Passage — 乌有之乡</title>
+    <link rel="icon" href="data:," />
+    <script type="module" crossorigin src="./assets/index-B6x9Fg45.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-DenC0Uh7.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-DHANTcGe.css">
+  </head>
+  <body>
+    <canvas id="view" aria-label="夜行，拖动环顾"></canvas>
+    <div id="shade"></div>
+    <header>
+      <svg
+        viewBox="0 0 40 40"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+      >
+        <path
+          d="M3 24a17 17 0 1 1 34 0M2 22q8-5 18 0t18 0M5 28q7-4 15 0t15 0M10 34q4-2 10 0t10 0"
+        />
+        <circle cx="25" cy="13" r="3" fill="currentColor" stroke="none" /></svg
+      >乌有之乡
+    </header>
+    <div id="settings">
+      <button id="preSpeed" hidden>巡航</button
+      ><button id="sound" title="环境声" hidden>声音开</button
+      ><button id="quality">均衡画质</button>
+    </div>
+    <main>
+      <div class="date"><i></i> 2038.11　 /　03:17</div>
+      <h1>夜行</h1>
+      <div class="en">NIGHT PASSAGE</div>
+      <p>
+        暴雨刚停。末班接驳车正驶向海岸。<br />靠在椅背上，抬头看看这座城市。
+      </p>
+      <div class="actions">
+        <button id="start" disabled><span>▶</span> 开始夜行</button
+        ><button id="xr" hidden>进入沉浸</button
+        ><button id="still">静止观景</button>
+      </div>
+      <small id="guide">拖动环顾　·　空格暂停　·　双击回正</small>
+    </main>
+    <nav>
+      <button id="home">‹　返回</button>
+      <div id="place"></div>
+      <div class="tools">
+        <button id="play">暂停</button><button id="speed">巡航</button
+        ><button id="center">回正</button>
+      </div>
+    </nav>
+    <div role="alert" hidden id="error"></div>
+  </body>
+</html>
